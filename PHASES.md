@@ -1,11 +1,11 @@
 # Development phases
 
-**Current gate** Phase 1 is ready for owner review. Explicit approval is required to start Phase 2.
+**Current gate** The owner approved Phase 1 and authorized Phase 2 on 2026-12-22. Phase 2 is ready for owner review. Explicit approval is required to start Phase 3.
 
 | Phase                            | Scope                                                                                                | Status           |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------- |
-| 1. Project Foundation            | Audit Pipiu, establish the technical baseline and project instructions, verify the local scaffold.   | Ready for review |
-| 2. Brand and Design System       | Create the original wordmark and favicon, tokens, typography, layout primitives, and reusable UI.    | Pending          |
+| 1. Project Foundation            | Audit Pipiu, establish the technical baseline and project instructions, verify the local scaffold.   | Approved         |
+| 2. Brand and Design System       | Create the original wordmark and favicon, tokens, typography, layout primitives, and reusable UI.    | Ready for review |
 | 3. Animation Engine              | Define registration, configuration, playback, sequencing, and reduced-motion behavior.               | Pending          |
 | 4. Animation Collection          | Build and validate at least 30 original effects across the six categories.                           | Pending          |
 | 5. Website and Animation Library | Build the homepage, gallery, search, category navigation, and effect pages.                          | Pending          |
@@ -22,3 +22,12 @@ Each review includes the work completed, files changed, checks and unresolved is
 The [Pipiu audit](docs/design-system.md) and [architecture](docs/architecture.md) describe the reference patterns and the foundation's design decisions. A clean frozen install from the local cache, formatting, lint, type checking, the webpack production build, and the static-export smoke test passed. The export includes both font files and their license.
 
 Workspace permissions prevented writing `.git` and opening a local development port. The live Verse Text reference was unreachable, so the audit leaves its interface details unverified.
+
+## Phase 2 review
+
+Open `/design-system/` from the local app. The [design system reference](docs/design-system.md) covers the brand assets, tokens, primitives, and opt-in sound cues.
+
+- Screenshots for [desktop](docs/review/desktop.png), [mobile](docs/review/mobile.png), and the [code tab](docs/review/code.png).
+- Pinned pnpm frozen offline install, format check, lint, type check, webpack production build, and export smoke tests passed.
+- Chromium checks covered 1440px, 390px, and 320px layouts, computed typography, keyboard navigation and focus restoration, tab and select behavior, clipboard copy, Unicode and multiline preview text, reduced motion, and sound opt-in and mute.
+- Audible playback on physical devices and screen-reader testing remain open. The live Verse Text page could not be verified.

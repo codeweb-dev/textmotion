@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Phase 2
+
+- Added an original monochrome Text Motion wordmark, motion mark, and SVG favicon.
+- Added Pipiu-informed typography and tokens, shared layout foundations, and accessible shadcn-style primitives.
+- Added a static design system review with a multiline preview, keyboard-operable controls, copyable code, and opt-in Pipiu interaction cues.
+- Extended export smoke coverage to check the review route, brand assets, and audio files.
+
 ### Phase 1
 
 - Audited Pipiu's design system, interaction feedback, and documentation architecture.

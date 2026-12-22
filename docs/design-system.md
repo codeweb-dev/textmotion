@@ -1,6 +1,37 @@
-# Design system reference
+# Text Motion design system
 
-Phase 1 audit of the local Pipiu checkout at `/Users/user/pipiu`, revision `56418f4`. Pipiu is the primary reference for Text Motion's proportions and interaction conventions. Phase 2 owns the Text Motion tokens, wordmark, icons, and shared primitives.
+## Owner review
+
+Open `/design-system/` from the local foundation page. Review the assets, tokens, component states, and preview controls. The review route is statically exported and carries `noindex, nofollow` metadata. See the [desktop](review/desktop.png), [mobile](review/mobile.png), and [code](review/code.png) captures.
+
+The [wordmark](../public/brand/wordmark.svg) uses custom lowercase letterforms drawn as paths. The [motion mark](../public/brand/mark.svg) combines a slanted T with stepped strokes. The [favicon](../src/app/icon.svg) sets the same mark in a dark square for legibility at browser-tab sizes. **Words in motion.** is the brand tagline.
+
+### Foundations
+
+- Geist is self-hosted and uses 16px / 24px at weight 500 for body text and 600 for emphasis and headings. Geist Mono uses 13px / 21px at weight 400 for code and token annotations. The larger display type is reserved for the brand and preview specimens.
+- Tailwind's 4px spacing increments and explicit 2px and 20px steps support the audited Pipiu scale. The main container uses 20px, 24px, and 32px gutters and caps at 1200px to fit the review navigation beside the specimens. The sidebar joins the flow below 1024px. Specimens wrap or stack as their available width decreases.
+- The surface palette uses white, ink, and neutral grays. Use the `border` token for dividers and the stronger `input` token for control boundaries. The control border has 3.45:1 contrast on white and 3.19:1 on the muted fill. Muted text has 5.31:1 contrast on the muted fill. Inputs use 12px radii, panels use 18px, and pills use full radii. Shadows are reserved for overlays.
+- Shared actions use a minimum 44px height. An offset 2px outline marks keyboard focus. Hover uses 140ms and press uses 100ms. Reduced motion disables the press scale, transitions, and specimen animation.
+
+### Component use
+
+| Module               | Primitives                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------ |
+| `ui/button.tsx`      | Button variants and icon buttons with required accessible labels                                 |
+| `ui/fields.tsx`      | Labeled inputs and search fields with native text entry and disabled behavior                    |
+| `ui/selection.tsx`   | Radix select, slider, tabs, and toggle with accessible names supplied by callers                 |
+| `ui/overlays.tsx`    | Radix tooltip, popover, and modal dialog with portal positioning and focus management            |
+| `ui/specimens.tsx`   | Badge, code block, animation preview, and fieldset-based control group                           |
+| `ui/copy-button.tsx` | Copy action with clipboard status and a manual-selection fallback                                |
+| `layout.tsx`         | Brand link, header, navigation, content container, section, responsive grid, sidebar, and footer |
+
+The review lets you edit multiline preview text, adjust weight or duration, replay, reset, and switch to a copyable React snippet. Radix provides keyboard handling for composite controls. The shared preview preserves the supplied text with `white-space: pre-wrap`. The specimen animates the whole text element so it never splits grapheme clusters.
+
+The review starts with sound off. Enabling the Sound control lets later actions play Pipiu's `click` or `pop` cue. Mute stops the current cue. The WAVs were rendered from `@pipiu/core` 0.1.1 at the audited revision with `exportWav(id, { volume: 0.25 }, 44100)`. The [Pipiu license](../public/sounds/LICENSE.txt) accompanies them. The files are local to Text Motion and the audio control is independent of the preview primitives.
+
+## Pipiu design system audit
+
+Phase 1 audit of the local Pipiu checkout at `/Users/user/pipiu`, revision `56418f4`. Pipiu is the primary reference for Text Motion's proportions and interaction conventions. Phase 2 applies the audited patterns to the Text Motion tokens and primitives.
 
 ## Typography and color
 

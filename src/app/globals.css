@@ -3,18 +3,103 @@
 @theme inline {
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--foreground);
+  --color-primary-foreground: var(--background);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-field: var(--field-radius);
+  --radius-panel: var(--panel-radius);
 }
 
 @layer base {
   :root {
     color-scheme: only light;
+    --background: #fff;
+    --foreground: #0f0f0f;
+    --secondary: #525252;
+    --muted-foreground: #666;
+    --muted: #f6f6f6;
+    --border: #eaeaea;
+    --input: #8a8a8a;
+    --ring: #000;
+    --field-radius: 12px;
+    --panel-radius: 18px;
+    --hover-duration: 140ms;
+    --press-duration: 100ms;
+    --overlay-shadow: 0 8px 24px rgb(0 0 0 / 8%), 0 1px 3px rgb(0 0 0 / 6%);
   }
 
   body {
-    @apply bg-white font-sans text-base leading-6 font-medium text-black;
+    @apply bg-background font-sans text-base leading-6 font-medium text-foreground;
   }
 
-  h1 {
+  h1,
+  h2,
+  h3,
+  h4,
+  strong,
+  label,
+  legend {
     font-weight: 600;
+  }
+
+  code,
+  kbd,
+  pre,
+  .specimen-label {
+    @apply font-mono text-[13px] leading-[21px] font-normal;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  :where(section[id]) {
+    scroll-margin-top: 24px;
+  }
+}
+
+@layer components {
+  .control-motion {
+    @apply transition-[color,background-color,border-color,scale];
+    transition-duration: var(--hover-duration);
+  }
+
+  .control-motion:active:not(:disabled) {
+    scale: 0.97;
+    transition-duration: var(--press-duration);
+  }
+
+  .brand-grid {
+    background-image: radial-gradient(circle, #ffffff24 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .control-motion,
+    .control-motion:active:not(:disabled) {
+      scale: none;
+      transition: none;
+    }
+  }
+}
+
+@utility specimen-motion {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: specimen-in var(--specimen-duration) ease-out both;
+  }
+}
+
+@keyframes specimen-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
