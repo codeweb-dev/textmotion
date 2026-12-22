@@ -7,12 +7,13 @@ import { createPlayback, type PlaybackControls, type PlaybackStatus } from "./pl
 import type { AnimationEffect } from "./types"
 import "./animation.css"
 
-type TextAnimationProps = {
+export type TextAnimationProps = {
   text: string
-  config: Partial<AnimationConfig>
+  config?: Partial<AnimationConfig>
   className?: string
   locale?: string
   forceReducedMotion?: boolean
+  suspendWhenHidden?: boolean
   onStatus?: (status: PlaybackStatus) => void
   ref?: Ref<PlaybackControls>
 }
@@ -24,6 +25,7 @@ export function defineAnimation<const Effect extends AnimationEffect>(effect: Ef
     locale,
     className,
     forceReducedMotion = false,
+    suspendWhenHidden = false,
     onStatus,
     ref,
   }: TextAnimationProps) {
@@ -37,17 +39,18 @@ export function defineAnimation<const Effect extends AnimationEffect>(effect: Ef
         source.current,
         overlay.current,
         effect,
-        normalizeConfig(effect.defaults, config),
+        normalizeConfig(effect.defaults, config ?? {}),
         forceReducedMotion,
         locale,
         (status) => onStatus?.(status),
+        suspendWhenHidden,
       )
       playback.current = player.controls
       return () => {
         playback.current = null
         player.dispose()
       }
-    }, [text, config, locale, forceReducedMotion, onStatus])
+    }, [text, config, locale, forceReducedMotion, onStatus, suspendWhenHidden])
 
     useImperativeHandle(
       ref,

@@ -1,6 +1,6 @@
 "use client"
 
-import { type CSSProperties, useEffect, useId, useRef, useState } from "react"
+import { type CSSProperties, useId, useState } from "react"
 import {
   Bold,
   CircleHelp,
@@ -11,6 +11,7 @@ import {
   VolumeX,
 } from "lucide-react"
 import { ResponsiveGrid, Section } from "@/components/layout"
+import { useInteractionSounds } from "@/components/site/sound"
 import { Button, IconButton } from "@/components/ui/button"
 import { fieldClass, Input, Label, SearchField } from "@/components/ui/fields"
 import {
@@ -50,33 +51,8 @@ const snippet = `<AnimationPreview>
   <p>Words in motion.</p>
 </AnimationPreview>`
 
-function useReviewSounds() {
-  const [enabled, setEnabled] = useState(false)
-  const audio = useRef<HTMLAudioElement | null>(null)
-
-  useEffect(() => () => audio.current?.pause(), [])
-
-  function play(cue: "click" | "pop") {
-    if (!enabled) return
-    audio.current?.pause()
-    const next = new Audio(`/sounds/${cue}.wav`)
-    audio.current = next
-    void next.play().catch(() => {
-      if (audio.current === next) setEnabled(false)
-    })
-  }
-
-  function setSound(pressed: boolean) {
-    audio.current?.pause()
-    audio.current = null
-    setEnabled(pressed)
-  }
-
-  return { enabled, play, setSound }
-}
-
 export function InteractiveSpecimens() {
-  const { enabled, play, setSound } = useReviewSounds()
+  const { enabled, play, setSound } = useInteractionSounds()
   const [text, setText] = useState(initialText)
   const [duration, setDuration] = useState(initialDuration)
   const [take, setTake] = useState(0)

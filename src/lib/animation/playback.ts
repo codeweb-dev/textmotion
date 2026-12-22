@@ -22,15 +22,18 @@ export function createPlayback(
   forceReducedMotion: boolean,
   locale: string | undefined,
   onStatus: (status: PlaybackStatus) => void,
+  suspendWhenHidden = false,
 ) {
   let active: Animation[] = []
   let wantsToPlay = false
+  let pending = false
   let visible = typeof IntersectionObserver !== "function"
   let autoStarted = false
   let status: PlaybackStatus
   const media = window.matchMedia("(prefers-reduced-motion: reduce)")
   const reduced = () => forceReducedMotion || media.matches
-  const continuous = config.loop || effect.kinds.includes("continuous")
+  const suspendOffscreen = suspendWhenHidden || config.loop || effect.kinds.includes("continuous")
+  const hidden = () => !visible || document.hidden
 
   function report(next: PlaybackStatus) {
     if (status === next) return
@@ -42,13 +45,15 @@ export function createPlayback(
     const previous = active
     active = []
     previous.forEach((animation) => animation.cancel())
+    resize?.disconnect()
     overlay.replaceChildren()
     delete source.dataset.animated
+    delete source.dataset.selected
   }
 
   function sync() {
     if (!active.length) return
-    const suspend = continuous && (!visible || document.hidden)
+    const suspend = suspendOffscreen && hidden()
     const play = wantsToPlay && !suspend
     for (const animation of active) {
       if (animation.playState === "finished") continue
@@ -59,6 +64,7 @@ export function createPlayback(
   }
 
   function start(time: CSSNumberish = 0) {
+    pending = false
     clear()
     if (reduced()) {
       report("reduced")
@@ -69,23 +75,37 @@ export function createPlayback(
       return
     }
 
-    const groups = createLayers(source, overlay, effect.unit, locale)
-    const run = groups.length ? effect.animate(groups, config) : []
+    let run: Animation[]
+    try {
+      const groups = createLayers(source, overlay, effect.unit, locale)
+      run = groups.length ? effect.animate(groups, config) : []
+    } catch {
+      overlay.getAnimations?.({ subtree: true }).forEach((animation) => animation.cancel())
+      run = []
+    }
     if (!run.length) {
       clear()
       report("static")
       return
     }
 
+    const bounds = source.getBoundingClientRect()
+    width = bounds.width
+    height = bounds.height
+    resize?.observe(source)
     source.dataset.animated = ""
     active = run
+    onSelectionChange()
     for (const animation of run) animation.currentTime = time
     sync()
     void Promise.all(run.map((animation) => animation.finished)).then(
       () => {
         if (active !== run) return
         clear()
-        if (effect.kinds.includes("exit") && config.phase === "exit") source.dataset.animated = ""
+        if (effect.kinds.includes("exit") && config.phase === "exit") {
+          source.dataset.animated = ""
+          onSelectionChange()
+        }
         report("finished")
       },
       () => {
@@ -97,13 +117,18 @@ export function createPlayback(
   function replay() {
     autoStarted = true
     wantsToPlay = true
-    start()
+    if (suspendWhenHidden && hidden() && !reduced()) {
+      clear()
+      pending = true
+      report("suspended")
+    } else start()
   }
 
   function resume() {
-    if (!active.length) return
     wantsToPlay = true
-    sync()
+    if (pending && !hidden()) start()
+    else if (pending) report("suspended")
+    else sync()
   }
 
   function maybeAutoPlay() {
@@ -113,17 +138,20 @@ export function createPlayback(
   }
 
   function onVisibility() {
-    sync()
+    if (pending && wantsToPlay && !hidden()) start()
+    else sync()
     maybeAutoPlay()
   }
 
   function onMediaChange() {
+    pending = false
     clear()
     report(reduced() ? "reduced" : "ready")
     maybeAutoPlay()
   }
 
   function onSelectionChange() {
+    if (!source.hasAttribute("data-animated")) return
     const selection = window.getSelection()
     source.toggleAttribute(
       "data-selected",
@@ -139,8 +167,8 @@ export function createPlayback(
         })
       : null
   intersection?.observe(source)
-  let width = source.getBoundingClientRect().width
-  let height = source.getBoundingClientRect().height
+  let width = 0
+  let height = 0
 
   function rebuild() {
     const time = active[0]?.currentTime
@@ -152,35 +180,35 @@ export function createPlayback(
       ? new ResizeObserver(([entry]) => {
           if (!entry) return
           const { width: nextWidth, height: nextHeight } = entry.contentRect
-          if (width === nextWidth && height === nextHeight) return
+          if (Math.abs(width - nextWidth) < 0.1 && Math.abs(height - nextHeight) < 0.1) return
           width = nextWidth
           height = nextHeight
           rebuild()
         })
       : null
-  resize?.observe(source)
   document.fonts?.addEventListener("loadingdone", rebuild)
   document.addEventListener("visibilitychange", onVisibility)
   document.addEventListener("selectionchange", onSelectionChange)
-  onSelectionChange()
   media.addEventListener("change", onMediaChange)
   report(reduced() ? "reduced" : "ready")
   maybeAutoPlay()
 
   const controls: PlaybackControls = {
     play: () => {
-      if (active.length) resume()
+      if (active.length || pending) resume()
       else replay()
     },
     pause: () => {
       wantsToPlay = false
-      sync()
+      if (pending) report("paused")
+      else sync()
     },
     resume,
     replay,
     reset: () => {
       autoStarted = true
       wantsToPlay = false
+      pending = false
       clear()
       report(reduced() ? "reduced" : "ready")
     },
@@ -193,7 +221,6 @@ export function createPlayback(
     controls,
     dispose() {
       clear()
-      delete source.dataset.selected
       intersection?.disconnect()
       resize?.disconnect()
       document.fonts?.removeEventListener("loadingdone", rebuild)

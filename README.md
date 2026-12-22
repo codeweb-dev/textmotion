@@ -4,7 +4,7 @@
 
 Beautiful, open-source text animations for the web. Created by Made by Allen.
 
-Text Motion is in Phase 3 review. The local app serves the design system at `/design-system/` and the six reference effects at `/engine-review/`. The animation catalog, playground, and component distribution are planned in [PHASES.md](PHASES.md).
+Phase 5 adds the homepage, the public library at `/animations/`, and dedicated pages for all 40 text effects. Each effect page includes a live preview, basic settings, and copyable React usage and source. The internal review routes remain available at `/animation-review/`, `/engine-review/`, and `/design-system/`.
 
 ## Local development
 
@@ -15,7 +15,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open `http://localhost:3000/engine-review/` for the animation engine review. The production build writes the static site to `out/`.
+Open `http://localhost:3000/` for the website or `http://localhost:3000/animations/` for the library. The production build writes the static site to `out/`.
 
 ```sh
 pnpm format:check
@@ -25,10 +25,11 @@ pnpm build
 pnpm test
 ```
 
-The tests check Unicode segmentation, playback configuration, and the exported pages and assets. The optional [Chromium review checks](docs/architecture.md#engine-validation) run against the built export.
+The tests cover Unicode segmentation, playback configuration, and the static export, including all 40 detail pages. The [public browser checks](docs/architecture.md#public-site-validation) use the same export for navigation, search, previews, and accessibility. The [phase plan](PHASES.md) records approvals and the remaining work.
 
 - [Contributor instructions](AGENTS.md)
 - [Phase approvals and roadmap](PHASES.md)
+- [Animation inventory and reuse](docs/animation-collection.md)
 - [Architecture](docs/architecture.md)
 - [Design system and Pipiu audit](docs/design-system.md)
 - [Planned website](https://textmotion.madebyallen.fun)

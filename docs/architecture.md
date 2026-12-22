@@ -28,15 +28,15 @@ The review animation is a local CSS specimen. Replay replaces the text element s
 
 ## Phase 3 animation engine
 
-`src/lib/animation/effects/` contains the six reference effects. A definition supplies a stable ID, category, text unit, lifecycle modes, supported controls, defaults, sample text, source paths, and effect-specific dependencies. It also supplies a driver that receives visual layers and returns browser animation handles. `registry.ts` binds each definition to its React component. Adding an effect takes a definition and a registry entry. The engine imports neither app components nor audio.
+`src/lib/animation/effects/` contains the original six reference effects and the Phase 4 collection. A definition supplies a stable ID, category, text unit, lifecycle modes, supported controls, defaults, sample text, source paths, and effect-specific dependencies. It also supplies a driver that receives visual layers and returns browser animation handles. `registry.ts` binds each definition to its React component. Adding an effect takes a definition and an entry in `definitions.ts`. The engine imports neither app components nor audio.
 
 `player.tsx` renders the full text and an empty visual layer on the server and on the first client render. At playback, `layers.ts` uses `Intl.Segmenter` for graphemes and words and browser text ranges for the rendered lines, including automatic wraps. The visual layers clip copies of the browser-shaped text, so their geometry follows the same wrapping, font, and bidirectional ordering as the selectable original. Layers are hidden from assistive technology. Selecting the source shows the original while the selection is active. Resizing or loading a new font rebuilds active layers at the current playback time.
 
 `playback.ts` owns each preview’s animation handles, cancellation, triggers, and lifecycle. Edits cancel the previous run. Replay starts again with the current text and settings. The core reset returns to readable text, and the review’s reset also restores its example and settings. On-view runs once per configuration after the source enters the viewport. On activation runs from an explicit pointer or keyboard action. Continuous effects and loops pause outside the viewport or when the document is hidden. A user pause persists through visibility changes. Reduced-motion preferences cancel playback and display the original text. The internal page can simulate that behavior.
 
-### Drivers and controls
+### Phase 3 reference drivers and controls
 
-Every effect supports duration, delay, speed, direction, repeat, loop, and trigger. Duration, delay, and stagger use milliseconds. The review supports 100–3000 ms duration, 0–2000 ms delay, 0–200 ms stagger, 0.25–3× speed, 0–8 repeats, and 0–200% intensity where available. Speed multiplies playback rate, and repeat counts additional cycles. Turning on loop takes precedence over repeat. For split effects, reverse changes the order of the layers. For Soft Reveal and Elastic Reveal, reverse changes the vertical direction.
+Every effect supports duration, delay, speed, direction, repeat, loop, and trigger. Effect-specific controls are declared with each definition. Duration, delay, and stagger use milliseconds. The review supports 100–3000 ms duration, 0–2000 ms delay, 0–200 ms stagger, 0.25–3× speed, 0–8 repeats, and 0–200% intensity where available. Speed multiplies playback rate, and repeat counts additional cycles. Turning on loop takes precedence over repeat. For split effects, reverse changes the order of the layers. For Soft Reveal and Elastic Reveal, reverse changes the vertical direction.
 
 | Effect             | Text unit      | Playback                                                         | Additional controls                 |
 | ------------------ | -------------- | ---------------------------------------------------------------- | ----------------------------------- |
@@ -49,7 +49,7 @@ Every effect supports duration, delay, speed, direction, repeat, loop, and trigg
 
 The Web Animations API sequences repeat after the staggered group completes. Wave uses independent, phase-shifted CSS cycles. Motion supplies the spring samples at setup, so Elastic Reveal has no JavaScript work per frame. [Motion spring documentation](https://motion.dev/docs/spring)
 
-Short previews use a bounded number of visual layers. Split effects show static text above 512 UTF-16 units or 160 measured visual fragments. Grapheme and word effects also stay static when `Intl.Segmenter` is unavailable. Intermediate clipped glyphs can show seams at tight ligatures or italic overhangs. The original remains readable and selectable.
+The engine’s current splitting budgets and shaping limits are documented with the [collection](animation-collection.md#limits-and-checks).
 
 ### Engine validation
 
@@ -61,10 +61,49 @@ node tests/browser/engine.mjs
 
 Set `TEXTMOTION_PLAYWRIGHT` to a Playwright module path and `TEXTMOTION_CHROMIUM` to a Chromium executable path when using an existing installation. Set `TEXTMOTION_SCREENSHOTS` to write review captures.
 
+## Phase 4 animation collection
+
+`definitions.ts` owns the ordered catalogue of effect definitions. The React registry binds each one to the shared player. The gallery uses the same definitions to build its card order, categories, search, settings, and source previews. The server reads source paths at build time so each disclosure matches the implementation. The exported gallery contains readable examples and mounts settings and code only on demand.
+
+New effects use Web Animations API sequences, including effects with layered cursors, decoys, or cropped mirrors. The native driver owns timing and cancellation for those layers. The six original specimens remain available at `/engine-review/` to exercise the native, sampled spring, and CSS drivers.
+
+Character runs keep common Latin ligatures and selected cursive scripts together. Adjacent overlapping range boxes are merged and fragment clips leave room for exterior ink where there is a gap. The original text still determines space, shaping, and bidi order. A fragment and copied-text budget bounds setup work, and lengthy word and line paragraphs can use a larger input budget than grapheme effects.
+
+Gallery players opt into `suspendWhenHidden` for finite and repeating effects. Hidden requests wait until the source enters the viewport before creating layers. Active animations pause at their current time off-screen or when the document is hidden. Filtering a card out disposes its player and any pending work.
+
+### Collection validation
+
+Build and smoke-test the static export with `pnpm build` and `pnpm test`. The Playwright suite verifies all 40 effects, source disclosure, filtering, Unicode and multiline input, reduced motion, concurrent playback, and 320px, 390px, and 1440px layouts.
+
+```sh
+TEXTMOTION_BROWSERS=chromium,firefox,webkit node tests/browser/collection.mjs
+```
+
+The suite defaults to Chromium. As with the engine suite, `TEXTMOTION_PLAYWRIGHT` selects an existing Playwright module, `TEXTMOTION_CHROMIUM` can select Chrome, and `TEXTMOTION_SCREENSHOTS` enables gallery captures in Chromium. Both suites serve the export through Playwright routing.
+
+## Phase 5 public website
+
+The public route group serves `/`, `/animations/`, and `/animations/[slug]/`. The homepage and detail pages use Pipiu’s 640px container. The library uses its 960px container to fit three cards per row. The server renders route content and metadata. The client handles navigation state, filtering, preview settings, and sound. The earlier review routes remain independently available.
+
+`animationDefinitions` supplies static route parameters, metadata, category links, source paths, and related effects. Client previews bind those same definitions through `animationRegistry`. Detail controls reuse the review’s settings and expose the supported subset of duration, stagger, intensity, and starting text. Detail examples target the local React project. The build reads the effect, shared React player, and any registered effect stylesheet directly from disk.
+
+Library cards render readable text in the exported HTML. Search matches names, categories, and descriptions. Category fragments such as `/animations/#typing` support direct links and browser history without generating extra routes. Only the hero and currently visible library cards autoplay once per mount. All previews use the existing visibility suspension and reduced-motion checks, and cards defer prefetching detail pages.
+
+Sound starts muted on a full load. The preference is retained across navigation within the public layout. The interaction handler plays the existing licensed Pipiu WAV cues after user activation, and muting stops the current cue. The GitHub destination uses the verified project repository, and unfinished routes are omitted from the public navigation.
+
+### Public site validation
+
+Run `pnpm build` and `pnpm test` to check the export. The optional browser suite uses Playwright and the generated files in `out/`.
+
+```sh
+node tests/browser/public-site.mjs
+```
+
+`TEXTMOTION_PLAYWRIGHT` and `TEXTMOTION_CHROMIUM` select existing installations. Use `TEXTMOTION_BROWSERS=chromium,webkit` for both browsers, `TEXTMOTION_SCREENSHOTS` for the six Chromium captures, and `TEXTMOTION_AXE` to point to an axe-core script for the Chromium accessibility audit.
+
 ## Later phase boundaries
 
-- **Animation catalog.** Grow the collection across Reveal, Typing, Motion, Distortion, Transformation, and Visual effects. Keep browser playback out of search and documentation data.
-- **Site and playground.** Pre-render searchable catalog content, documentation, and individual effect routes. Keep live filtering, preview controls, and clipboard state in client islands. Store editable preview state in memory unless a product requirement calls for persistence. The animation library remains usable without audio or third-party services.
+- **Playground.** Keep interactive controls and clipboard state in client islands. Store editable preview state in memory unless a product requirement calls for persistence. The animation library remains usable without audio or third-party services.
 - **Distribution and docs.** Make preview imports and downloadable source share the same effect implementation. Verify each distributed example in a consumer project, document only dependencies it actually uses, and derive installation snippets and Markdown from shared inputs. Verify provider links and keep a copyable fallback for AI handoff. Use `public/agents.md` for integration guidance once the public API exists. Root `AGENTS.md` is for contributors.
 
 Phase 2 adds Lucide for interface icons and local Pipiu cue exports for optional interaction feedback. Package naming, licensing, publishing, and deployment belong to the later integration and launch phases.

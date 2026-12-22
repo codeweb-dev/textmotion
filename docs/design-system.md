@@ -2,7 +2,7 @@
 
 ## Owner review
 
-Open `/design-system/` from the local foundation page. Review the assets, tokens, component states, and preview controls. The review route is statically exported and carries `noindex, nofollow` metadata. See the [desktop](review/desktop.png), [mobile](review/mobile.png), and [code](review/code.png) captures.
+Open `/design-system/` in the local app. Review the assets, tokens, component states, and preview controls. The review route is statically exported and carries `noindex, nofollow` metadata. See the [desktop](review/desktop.png), [mobile](review/mobile.png), and [code](review/code.png) captures.
 
 The [wordmark](../public/brand/wordmark.svg) uses custom lowercase letterforms drawn as paths. The [motion mark](../public/brand/mark.svg) combines a slanted T with stepped strokes. The [favicon](../src/app/icon.svg) sets the same mark in a dark square for legibility at browser-tab sizes. **Words in motion.** is the brand tagline.
 
@@ -27,11 +27,17 @@ The [wordmark](../public/brand/wordmark.svg) uses custom lowercase letterforms d
 
 The review lets you edit multiline preview text, adjust weight or duration, replay, reset, and switch to a copyable React snippet. Radix provides keyboard handling for composite controls. The shared preview preserves the supplied text with `white-space: pre-wrap`. The specimen animates the whole text element so it never splits grapheme clusters.
 
-The review starts with sound off. Enabling the Sound control lets later actions play Pipiu's `click` or `pop` cue. Mute stops the current cue. The WAVs were rendered from `@pipiu/core` 0.1.1 at the audited revision with `exportWav(id, { volume: 0.25 }, 44100)`. The [Pipiu license](../public/sounds/LICENSE.txt) accompanies them. The files are local to Text Motion and the audio control is independent of the preview primitives.
+The public site and design system review start with sound off. Enabling the Interaction sounds control lets later actions play Pipiu's `click` or `pop` cue. Mute stops the current cue. The WAVs were rendered from `@pipiu/core` 0.1.1 at the audited revision with `exportWav(id, { volume: 0.25 }, 44100)`. The [Pipiu license](../public/sounds/LICENSE.txt) accompanies them. The files are local to Text Motion and the audio control is independent of the preview primitives.
+
+## Animation review gallery
+
+The Phase 4 review combines the shared container, search field, toggle, button, preview, and code block with native disclosures. Category and quality labels appear as text, playback status sits beside the action, and each card exposes only its registered controls. Preview text uses the display scale and gallery controls retain the approved Geist body typography. The grid uses one column on small screens, two from 768px, and three from 1280px.
 
 ## Pipiu design system audit
 
 Phase 1 audit of the local Pipiu checkout at `/Users/user/pipiu`, revision `56418f4`. Pipiu is the primary reference for Text Motion's proportions and interaction conventions. Phase 2 applies the audited patterns to the Text Motion tokens and primitives.
+
+Phase 5 revisited the local source and the live homepage at 1440px and 390px. The public site uses the same compact heading scale, 640px reading column, and mobile popover pattern. A wider library uses Pipiu’s 960px column. Original Text Motion samples supply the visual content inside shared preview surfaces. The footer groups the live library and project links below the wordmark. [Pipiu](https://pipiu.madebyallen.fun/)
 
 ## Typography and color
 

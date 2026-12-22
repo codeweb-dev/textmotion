@@ -7,7 +7,7 @@ export const elasticReveal = {
   id: "elastic-reveal",
   name: "Elastic Reveal",
   description: "The phrase lands with a small spring and comes to rest.",
-  category: "Reveal",
+  category: "Motion",
   unit: "text",
   kinds: ["entrance"],
   defaults: { ...defaults, duration: 720 },

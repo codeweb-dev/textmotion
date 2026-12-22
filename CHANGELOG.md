@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### Phase 5
+
+- Added the homepage, the searchable public library, and statically generated detail pages for all 40 effects.
+- Added a live hero studio, per-card replay, and per-effect previews with editable text and registered basic settings.
+- Exposed copyable React examples, effect and player source, and related animations.
+- Added public navigation, a mobile menu, and opt-in Pipiu interaction sounds. Library previews play once in view, pause off-screen, and respect reduced motion.
+- Added public browser checks and desktop and mobile review screenshots.
+
+### Phase 4
+
+- Expanded the registered collection to 40 original effects in six categories, using the existing browser animation drivers and dependencies.
+- Added the internal animation review gallery with search, category filters, shared text, playback, settings, copyable effect source, and owner review status.
+- Improved shaping for split text, bounded measurement and mirror creation on long inputs, and deferred playback while gallery previews are outside the viewport.
+- Added full-collection browser checks and static-export coverage.
+
 ### Phase 3
 
 - Added a typed registry, selectable Unicode text rendering, and independent playback controls for six reference effects.

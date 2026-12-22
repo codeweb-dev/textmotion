@@ -15,6 +15,7 @@ export const defaults = {
   loop: false,
   trigger: "manual" as "manual" | "visible" | "interaction",
   intensity: 1,
+  fromText: "",
   phase: "entrance" as "entrance" | "exit",
 }
 

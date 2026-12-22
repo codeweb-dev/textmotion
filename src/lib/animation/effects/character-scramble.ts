@@ -8,7 +8,7 @@ export const characterScramble = {
   id: "character-scramble",
   name: "Character Scramble",
   description: "Transient symbols resolve into the original letters and numbers.",
-  category: "Distortion",
+  category: "Typing",
   unit: "character",
   kinds: ["interactive", "entrance"],
   defaults: { ...defaults, duration: 430, stagger: 28, trigger: "interaction" },
