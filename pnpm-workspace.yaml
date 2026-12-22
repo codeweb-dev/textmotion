@@ -1,0 +1,4 @@
+strictPeerDependencies: true
+autoInstallPeers: false
+allowBuilds:
+  sharp: false
