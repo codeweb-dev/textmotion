@@ -1,0 +1,18 @@
+@keyframes tm-wave {
+  0%,
+  75%,
+  100% {
+    transform: translateY(0);
+  }
+
+  38% {
+    transform: translateY(var(--tm-wave-offset));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tm-wave {
+    animation: tm-wave var(--tm-wave-duration) var(--tm-wave-easing) var(--tm-wave-delay)
+      var(--tm-wave-iterations) both;
+  }
+}

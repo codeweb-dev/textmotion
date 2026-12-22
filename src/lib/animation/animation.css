@@ -1,0 +1,61 @@
+.tm-text {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.tm-source {
+  position: relative;
+  z-index: 1;
+}
+
+.tm-source[data-animated]:not([data-selected]) {
+  opacity: 0;
+}
+
+.tm-source::selection {
+  color: HighlightText;
+  background: Highlight;
+}
+
+.tm-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tm-source[data-selected] + .tm-overlay {
+  visibility: hidden;
+}
+
+.tm-fragment,
+.tm-mirror {
+  position: absolute;
+}
+
+.tm-fragment {
+  overflow: clip;
+  /* Allow accent and italic overhang at the top and bottom of each fragment. */
+  overflow-clip-margin: 1px;
+}
+
+.tm-decoy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-source[data-animated]:not([data-selected]) {
+    opacity: 1;
+  }
+
+  .tm-overlay {
+    display: none;
+  }
+}

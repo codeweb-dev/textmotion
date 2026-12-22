@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Phase 3
+
+- Added a typed registry, selectable Unicode text rendering, and independent playback controls for six reference effects.
+- Added the static engine review with editable text, per-effect settings, batch playback, and reduced-motion simulation.
+- Added segmentation, configuration, static-export, and Chromium review checks.
+
 ### Phase 2
 
 - Added an original monochrome Text Motion wordmark, motion mark, and SVG favicon.
