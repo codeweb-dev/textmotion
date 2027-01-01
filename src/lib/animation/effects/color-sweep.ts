@@ -7,7 +7,7 @@ export const colorSweep = sequence({
   description: "A crisp edge travels across the phrase, replacing graphite with ink.",
   previewText: "From graphite to ink.",
   unit: "text",
-  timing: { duration: 870, easing: "ease-in-out" },
+  timing: { duration: 1020, easing: "ease-in-out" },
   frames: (config, _, __, { element }) => {
     const tone = Math.round(26 + Math.min(config.intensity * 67, 77))
     Object.assign(element.style, {
@@ -17,7 +17,15 @@ export const colorSweep = sequence({
       webkitTextFillColor: "transparent",
     })
     return directionSign(config) > 0
-      ? [{ backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0" }]
-      : [{ backgroundPosition: "0% 0" }, { backgroundPosition: "100% 0" }]
+      ? [
+          { backgroundPosition: "100% 0", opacity: 0.88 },
+          { backgroundPosition: "48% 0", opacity: 1, offset: 0.6 },
+          { backgroundPosition: "0% 0", opacity: 1 },
+        ]
+      : [
+          { backgroundPosition: "0% 0", opacity: 0.88 },
+          { backgroundPosition: "52% 0", opacity: 1, offset: 0.6 },
+          { backgroundPosition: "100% 0", opacity: 1 },
+        ]
   },
 })

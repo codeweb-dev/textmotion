@@ -9,7 +9,7 @@ export const softReveal = {
   category: "Reveal",
   unit: "text",
   kinds: ["entrance", "exit"],
-  defaults: { ...defaults, duration: 540 },
+  defaults: { ...defaults, duration: 660, easing: "smooth" },
   properties: [
     "duration",
     "delay",
@@ -25,11 +25,21 @@ export const softReveal = {
   previewText: "Make room for stillness.",
   source: { entry: "src/lib/animation/effects/soft-reveal.ts", dependencies: [] },
   animate(groups, config) {
-    const offset = 10 * config.intensity * (config.direction === "reverse" ? -1 : 1)
-    const quiet = { opacity: 0, transform: `translateY(${offset}px)` }
-    const clear = { opacity: 1, transform: "translateY(0)" }
+    const offset = 8 * config.intensity * (config.direction === "reverse" ? -1 : 1)
+    const quiet = {
+      opacity: 0,
+      filter: `blur(${3.5 * config.intensity}px)`,
+      transform: `translateY(${offset}px) scale(0.985)`,
+    }
+    const clear = { opacity: 1, filter: "blur(0px)", transform: "translateY(0) scale(1)" }
+    const settle = {
+      opacity: 0.78,
+      filter: "blur(0.7px)",
+      transform: `translateY(${offset * 0.12}px) scale(0.998)`,
+      offset: 0.76,
+    }
     return animateSequence(groups, config, () =>
-      config.phase === "exit" ? [clear, quiet] : [quiet, clear],
+      config.phase === "exit" ? [clear, settle, quiet] : [quiet, settle, clear],
     )
   },
 } satisfies AnimationEffect

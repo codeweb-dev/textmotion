@@ -9,10 +9,14 @@ export function animateSequence(
   groups: TextLayer[][],
   config: AnimationConfig,
   frames: (layer: TextLayer, index: number) => Keyframe[],
+  startOffsets?: number[],
 ) {
-  const cycle = config.duration + (groups.length - 1) * config.stagger
+  const starts = groups.map(
+    (_, index) => startOffsets?.[index] ?? staggerOffset(index, groups.length, config),
+  )
+  const cycle = config.duration + Math.max(0, ...starts)
   return groups.flatMap((layers, index) => {
-    const start = staggerOffset(index, groups.length, config)
+    const start = starts[index]!
     return layers.flatMap((layer) => {
       const keyframes = frames(layer, index)
       if (!keyframes.length) return []

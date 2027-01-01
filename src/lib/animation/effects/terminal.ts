@@ -9,11 +9,11 @@ const effect = sequence({
   description: "A block cursor advances one word at a time before settling at the end.",
   previewText: "> sync all systems\n> access granted",
   unit: "word",
-  timing: { duration: 300, stagger: 165, easing: "linear" },
+  timing: { duration: 360, stagger: 142, easing: "linear" },
   controls: [],
   frames: () => [
-    { opacity: 0, easing: "steps(1, jump-end)" },
-    { opacity: 1, offset: 0.25 },
+    { opacity: 0, transform: "translateY(0.035em)", easing: "steps(1, jump-end)" },
+    { opacity: 1, transform: "translateY(0)", offset: 0.22 },
     { opacity: 1 },
   ],
 })
@@ -39,8 +39,8 @@ export const terminal: AnimationEffect = {
     return [
       ...effect.animate(originalLayers(groups), config),
       ...animateSequence(cursors, config, () => [
-        { opacity: 0, easing: "steps(1, jump-end)" },
-        { opacity: 0.82, offset: 0.25, easing: "steps(1, jump-end)" },
+        { opacity: 0, transform: "scaleY(0.72)", easing: "steps(1, jump-end)" },
+        { opacity: 0.82, transform: "scaleY(1)", offset: 0.25, easing: "steps(1, jump-end)" },
         {
           opacity: 0,
           offset: Math.max(0.26, Math.min(1, config.stagger / config.duration + 0.25)),

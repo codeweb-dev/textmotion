@@ -1,6 +1,6 @@
 # Development phases
 
-**Current gate** The owner authorized Phase 7 on 2026-12-22, conditional on resolving and retesting the Phase 6 homepage labels. That condition passed and Phase 6 is approved. Phase 7 is ready for owner review. Explicit approval is required to begin Phase 8.
+**Current gate** The owner authorized Phase 7 on 2026-12-22, conditional on resolving and retesting the Phase 6 homepage labels. That condition passed and Phase 6 is approved. Phase 7 is ready for owner review. The owner also requested a Phase 4 motion quality pass, now ready for review. Explicit approval is required to begin Phase 8.
 
 | Phase                            | Scope                                                                                                | Status           |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------- |
@@ -58,6 +58,16 @@ Open `/animation-review/` from the local app. The [inventory and reuse guide](do
 - `src/lib/animation/effects/` contains 34 new effect modules and their shared sequence helper. Character Scramble and Elastic Reveal use the requested categories.
 - `tests/browser/collection.mjs`, `tests/static-export.test.mjs`, and the four captures in `docs/review/collection/`
 - `README.md`, `CHANGELOG.md`, `PHASES.md`, and `docs/{animation-collection,architecture,design-system}.md`
+
+### Phase 4 motion quality pass
+
+The owner requested a full motion pass over the existing collection. All 40 effects now use more deliberate, category-specific timing and movement: staged focus and mask reveals, controlled overshoot and settling, restrained depth, shaped distortion beats, and distinct whole-phrase and fragment motion. Typewriter pauses after punctuation through per-grapheme start offsets in the shared driver; other effects retain their configured stagger schedule. The collection inventory and architecture guide describe the updated motion.
+
+- Pinned pnpm 12.29.0 passed `format:check`, `lint`, `typecheck`, `build` (49 static routes), `test` (15 tests), and `test:integration` (packed Vite and Next.js consumers; all 40 standalone effects played with copied CSS).
+- Chromium 160 passed the collection browser suite for all 40 effects, Unicode and layout, replay and cleanup, reduced motion, off-screen suspension, and 320px, 390px, and 1440px layouts.
+- Existing open checks remain: Safari, Firefox, physical devices, and screen readers.
+- Changed files: the 40 effect modules under `src/lib/animation/effects/` including `wave.css`; `src/lib/animation/native.ts`; `tests/playground.test.mjs`; `tests/browser/collection.mjs`; `docs/animation-collection.md`; `docs/architecture.md`; `CHANGELOG.md`; and `PHASES.md`.
+- Status: ready for owner review. Phase 8 remains gated on explicit owner approval.
 
 ## Phase 5 review
 

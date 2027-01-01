@@ -199,7 +199,7 @@ async function run(engine) {
         run.effect.getKeyframes()[0].easing,
       ]
     })
-    assert.deepEqual(result, [3000, 10, 2, 0.25, "translateY(-20px)", "linear"])
+    assert.deepEqual(result, [3000, 10, 2, 0.25, "translateY(-16px) scale(0.985)", "linear"])
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
     await status(soft, "suspended")
     const now = await overlay(soft).evaluate(async (node) => {

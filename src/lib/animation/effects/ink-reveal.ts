@@ -7,7 +7,7 @@ export const inkReveal = sequence({
   description: "An uneven edge spreads from a corner, like ink finding paper.",
   previewText: "A mark on paper.",
   unit: "text",
-  timing: { duration: 860 },
+  timing: { duration: 940, easing: "ease-in-out" },
   controls: ["easing"],
   frames: ({ direction }) => {
     const edge = (points: readonly [number, number][]) => {
@@ -25,6 +25,9 @@ export const inkReveal = sequence({
           [0, 115],
           [0, 115],
         ]),
+        opacity: 0.52,
+        filter: "blur(3px)",
+        transform: `translateX(${direction === "forward" ? -6 : 6}px) scale(0.99)`,
       },
       {
         clipPath: edge([
@@ -36,6 +39,9 @@ export const inkReveal = sequence({
           [22, 115],
           [0, 115],
         ]),
+        opacity: 0.9,
+        filter: "blur(0.8px)",
+        transform: "translateX(0) scale(1)",
         offset: 0.42,
       },
       {
@@ -48,6 +54,9 @@ export const inkReveal = sequence({
           [104, 115],
           [0, 115],
         ]),
+        opacity: 1,
+        filter: "blur(0px)",
+        transform: "translateX(0) scale(1)",
       },
     ]
   },

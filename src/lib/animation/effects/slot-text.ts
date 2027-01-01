@@ -10,12 +10,16 @@ const effect = sequence({
     "A vertical strip of numbers slips past each position before the original text locks in.",
   previewText: "Departure 08:42",
   unit: "character",
-  timing: { duration: 530, stagger: 33 },
+  timing: { duration: 620, stagger: 36, easing: "smooth" },
   frames: ({ intensity }) => [
-    { opacity: 0, transform: `translateY(${0.6 * intensity}em)` },
-    { opacity: 0, offset: 0.42 },
-    { opacity: 1, transform: "translateY(0)", offset: 0.82 },
-    { opacity: 1 },
+    {
+      opacity: 0,
+      filter: `blur(${0.7 * intensity}px)`,
+      transform: `translateY(${0.7 * intensity}em) scaleY(0.96)`,
+    },
+    { opacity: 0, filter: "blur(0.5px)", transform: "translateY(0.12em) scaleY(1)", offset: 0.48 },
+    { opacity: 1, filter: "blur(0px)", transform: "translateY(0) scaleY(1)", offset: 0.84 },
+    { opacity: 1, filter: "blur(0px)", transform: "translateY(0) scaleY(1)" },
   ],
 })
 

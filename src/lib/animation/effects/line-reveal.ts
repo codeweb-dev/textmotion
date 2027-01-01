@@ -9,7 +9,7 @@ const effect = sequence({
   description: "A rule draws under each line, then gives way to the text.",
   previewText: "Read between the lines.\nLeave room for more.",
   unit: "line",
-  timing: { duration: 750, stagger: 140 },
+  timing: { duration: 880, stagger: 138, easing: "smooth" },
   frames: ({ direction, intensity }, _, __, { element }) => {
     element.style.background = `linear-gradient(currentColor, currentColor) ${direction === "forward" ? "left" : "right"} bottom / 0% ${1 + intensity}px no-repeat`
     return [
@@ -27,10 +27,10 @@ export const lineReveal: AnimationEffect = {
     return [
       ...effect.animate(groups, config),
       ...animateSequence(originalLayers(groups), config, () => [
-        { opacity: 0 },
-        { opacity: 0, offset: 0.28 },
-        { opacity: 1, offset: 0.65 },
-        { opacity: 1 },
+        { opacity: 0, filter: "blur(2px)", transform: "translateY(0.12em)" },
+        { opacity: 0, filter: "blur(2px)", transform: "translateY(0.12em)", offset: 0.34 },
+        { opacity: 0.88, filter: "blur(0.4px)", transform: "translateY(-0.012em)", offset: 0.76 },
+        { opacity: 1, filter: "blur(0px)", transform: "translateY(0)" },
       ]),
     ]
   },

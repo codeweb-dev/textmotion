@@ -2,11 +2,15 @@
   0%,
   75%,
   100% {
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 
-  38% {
-    transform: translateY(var(--tm-wave-offset));
+  34% {
+    transform: translateY(var(--tm-wave-offset)) scale(var(--tm-wave-scale));
+  }
+
+  48% {
+    transform: translateY(calc(var(--tm-wave-offset) * 0.42)) scale(1.012);
   }
 }
 

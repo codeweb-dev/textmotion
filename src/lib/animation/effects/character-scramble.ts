@@ -11,7 +11,7 @@ export const characterScramble = {
   category: "Typing",
   unit: "character",
   kinds: ["interactive", "entrance"],
-  defaults: { ...defaults, duration: 430, stagger: 28, trigger: "interaction" },
+  defaults: { ...defaults, duration: 500, stagger: 31, trigger: "interaction", easing: "linear" },
   properties: [
     "duration",
     "delay",
@@ -51,9 +51,9 @@ export const characterScramble = {
     const resolve = 0.8
     const stepEasing = "steps(1, jump-end)"
     const animations = animateSequence(mirrors, config, () => [
-      { opacity: 0, easing: stepEasing },
-      { opacity: 1, offset: resolve },
-      { opacity: 1 },
+      { opacity: 0, transform: "translateY(0.04em) scale(0.97)", easing: stepEasing },
+      { opacity: 0.78, transform: "translateY(-0.01em) scale(1.01)", offset: resolve },
+      { opacity: 1, transform: "translateY(0) scale(1)" },
     ])
     for (const [step, layers] of decoys.entries()) {
       const start = (resolve * step) / steps

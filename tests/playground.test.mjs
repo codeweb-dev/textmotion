@@ -24,6 +24,7 @@ registerHooks({
 })
 
 const { easings } = await import("../src/lib/animation/config.ts")
+const { typewriterStartOffsets } = await import("../src/lib/animation/effects/typewriter.ts")
 const { animationDefinitions } = await import("../src/lib/animation/definitions.ts")
 const { getPresetsForEffect } = await import("../src/lib/animation/presets.ts")
 const { getSupportedUnits } = await import("../src/lib/animation/units.ts")
@@ -39,6 +40,22 @@ const {
 
 const { generateAgentPrompt, generateConfigJson, generateReactExample, generateVanillaExample } =
   await import("../src/lib/integration.ts")
+
+test("typewriter cadence leaves deliberate pauses at punctuation in either direction", () => {
+  const groups = ["W", "a", "i", "t", ",", " ", "n", "o", "w", "."].map((text) => [{ text }])
+  const config = {
+    ...animationDefinitions.find(({ id }) => id === "typewriter").defaults,
+    stagger: 40,
+  }
+  assert.deepEqual(
+    typewriterStartOffsets(groups, config),
+    [0, 40, 80, 120, 160, 232, 254, 294, 334, 374],
+  )
+  assert.deepEqual(
+    typewriterStartOffsets(groups, { ...config, direction: "reverse" }),
+    [446, 406, 366, 326, 254, 232, 192, 152, 112, 0],
+  )
+})
 
 test("all 40 animation presets only reference supported properties and units", () => {
   assert.equal(animationDefinitions.length, 40)

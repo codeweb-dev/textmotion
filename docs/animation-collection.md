@@ -6,48 +6,48 @@ Open [Animation review](http://localhost:3000/animation-review/) with `pnpm dev`
 
 The unit is what receives independent motion. A grapheme effect can keep ligatures and cursive runs together to preserve shaping.
 
-| Category       | Effect              | Unit     | Motion                                                           |
-| -------------- | ------------------- | -------- | ---------------------------------------------------------------- |
-| Reveal         | Soft Reveal         | Text     | Short, quiet vertical entrance or exit                           |
-| Reveal         | Blur Reveal         | Line     | Soft focus resolves by rendered line                             |
-| Reveal         | Mask Reveal         | Line     | A straight aperture wipes across each line                       |
-| Reveal         | Curtain Reveal      | Line     | The line rises through a fixed baseline                          |
-| Reveal         | Ink Reveal          | Text     | An uneven edge spreads from a corner                             |
-| Reveal         | Line Reveal         | Line     | A drawing rule hands off to the letterforms                      |
-| Reveal         | Focus Reveal        | Text     | An elliptical aperture expands and centers                       |
-| Reveal         | Split Reveal        | Word     | Alternating words meet from opposite sides                       |
-| Typing         | Typewriter          | Grapheme | Discrete character reveal with reserved width                    |
-| Typing         | Character Scramble  | Grapheme | Deterministic symbols resolve into the original text             |
-| Typing         | Terminal            | Word     | A block cursor hands off between stepped words                   |
-| Typing         | Rolling Letters     | Grapheme | A horizontal reel rolls the characters upright                   |
-| Typing         | Decoder             | Word     | Stepped horizontal bands uncover each word                       |
-| Typing         | Slot Text           | Grapheme | Scrolling digit strips lock into the final text                  |
-| Motion         | Wave                | Word     | A phase-shifted rise and fall travels across words               |
-| Motion         | Elastic Reveal      | Text     | A sampled spring settles the phrase                              |
-| Motion         | Floating Letters    | Grapheme | Alternating heights drift back to the baseline                   |
-| Motion         | Magnetic Text       | Word     | Words tilt and pull in from either side of center                |
-| Motion         | Ripple              | Grapheme | A pulse of scale passes through the characters                   |
-| Motion         | Pendulum            | Text     | A damped swing pivots above the phrase                           |
-| Motion         | Domino              | Grapheme | Letters tip from the baseline in a chain reaction                |
-| Distortion     | Chromatic Glitch    | Text     | Light and dark registration channels briefly separate            |
-| Distortion     | Digital Corruption  | Word     | Hard packet-shaped blocks shift and snap back                    |
-| Distortion     | Liquid Warp         | Grapheme | A travelling shear bends and settles the glyphs                  |
-| Distortion     | Stretch             | Text     | Glyphs grow tall and narrow before relaxing                      |
-| Distortion     | Comic Glitch        | Text     | A bold diagonal print shadow falls out of register               |
-| Distortion     | Signal Interference | Text     | Soft scan lines wash over the phrase                             |
-| Distortion     | Jitter              | Word     | A damped, pixel-scale registration tremor                        |
-| Transformation | Word Morph          | Text     | A starting phrase compresses and dissolves into the final phrase |
-| Transformation | Letter Flip         | Grapheme | Letters turn upright around their vertical axes                  |
-| Transformation | Perspective Rotate  | Text     | The phrase turns as a single hinged plane                        |
-| Transformation | Text Scatter        | Grapheme | Characters burst away from the baseline and return               |
-| Transformation | Letter Assembly     | Grapheme | Characters glide home along right-angle paths                    |
-| Transformation | Text Compression    | Text     | A horizontally compressed phrase unfolds from one edge           |
-| Visual effects | Gradient Flow       | Text     | A broad diagonal gradient flows across glyphs                    |
-| Visual effects | Shimmer             | Text     | A fine reflective highlight passes across the text               |
-| Visual effects | Tracking            | Grapheme | Spacing opens and returns to the browser’s natural metrics       |
-| Visual effects | Spotlight           | Text     | A soft radial contrast pool crosses the phrase                   |
-| Visual effects | Ink Bleed           | Text     | Soft ink edges pool and then dry to a crisp impression           |
-| Visual effects | Color Sweep         | Text     | A clean edge replaces graphite with ink                          |
+| Category       | Effect              | Unit     | Motion                                                             |
+| -------------- | ------------------- | -------- | ------------------------------------------------------------------ |
+| Reveal         | Soft Reveal         | Text     | A softly blurred phrase settles into place or recedes              |
+| Reveal         | Blur Reveal         | Line     | Each rendered line rises through blur and a restrained overshoot   |
+| Reveal         | Mask Reveal         | Line     | A directional aperture crosses each line and settles               |
+| Reveal         | Curtain Reveal      | Line     | Lines lift through a fixed baseline at their natural scale         |
+| Reveal         | Ink Reveal          | Text     | An irregular ink edge expands as the phrase sharpens               |
+| Reveal         | Line Reveal         | Line     | A rule draws first, then blurred letterforms resolve above it      |
+| Reveal         | Focus Reveal        | Text     | An elliptical lens expands as the phrase sharpens and settles      |
+| Reveal         | Split Reveal        | Word     | Words from each half converge toward the center                    |
+| Typing         | Typewriter          | Grapheme | Discrete characters pause briefly after punctuation                |
+| Typing         | Character Scramble  | Grapheme | Symbols step through before letters lift into focus                |
+| Typing         | Terminal            | Word     | A block cursor advances with stepped output and a final blink      |
+| Typing         | Rolling Letters     | Grapheme | Letters rotate up from a shallow reel and settle upright           |
+| Typing         | Decoder             | Word     | Stepped bands open across each word and resolve to crisp type      |
+| Typing         | Slot Text           | Grapheme | Digit strips roll past each character before it locks in place     |
+| Motion         | Wave                | Word     | A vertical pulse travels across words with a quiet return          |
+| Motion         | Elastic Reveal      | Text     | The phrase lands with a sampled spring and small lateral recoil    |
+| Motion         | Floating Letters    | Grapheme | Letters hover at varied heights and angles, then settle together   |
+| Motion         | Magnetic Text       | Word     | Tilted words pull toward center, overshoot slightly, then align    |
+| Motion         | Ripple              | Grapheme | A lift and scale pulse passes through the characters               |
+| Motion         | Pendulum            | Text     | The phrase swings from an overhead pivot and loses momentum        |
+| Motion         | Domino              | Grapheme | Letters tip in a chain, then make a small controlled settle        |
+| Distortion     | Chromatic Glitch    | Text     | Tonal channels step out of register and snap back into alignment   |
+| Distortion     | Digital Corruption  | Word     | Clipped packet blocks shift in stepped bursts and lock back in     |
+| Distortion     | Liquid Warp         | Grapheme | A restrained travelling shear bends and settles each glyph         |
+| Distortion     | Stretch             | Text     | The phrase stretches from an edge and softly returns to proportion |
+| Distortion     | Comic Glitch        | Text     | A print shadow jumps off-register and returns in two beats         |
+| Distortion     | Signal Interference | Text     | Scan lines roll through the phrase as the signal steadies          |
+| Distortion     | Jitter              | Word     | A small registration tremor decays into a stable baseline          |
+| Transformation | Word Morph          | Text     | One phrase recedes as the new phrase sharpens into place           |
+| Transformation | Letter Flip         | Grapheme | Characters flip through a shallow perspective and land upright     |
+| Transformation | Perspective Rotate  | Text     | The phrase turns around a hinge, clears, and settles as one plane  |
+| Transformation | Text Scatter        | Grapheme | Characters make a compact burst and gather back to the baseline    |
+| Transformation | Letter Assembly     | Grapheme | Characters follow short right-angle paths and lock into alignment  |
+| Transformation | Text Compression    | Text     | The phrase folds toward one edge and unfolds with a small recoil   |
+| Visual effects | Gradient Flow       | Text     | Broad diagonal tones travel across the letterforms                 |
+| Visual effects | Shimmer             | Text     | A narrow reflective highlight glides across the text               |
+| Visual effects | Tracking            | Grapheme | Spacing opens with a slight tilt and returns to natural metrics    |
+| Visual effects | Spotlight           | Text     | A soft contrast pool crosses the phrase with a brief center linger |
+| Visual effects | Ink Bleed           | Text     | Ink pools at the edges, then dries to a crisp impression           |
+| Visual effects | Color Sweep         | Text     | A crisp tonal edge passes over the phrase and resolves             |
 
 ## Reuse
 

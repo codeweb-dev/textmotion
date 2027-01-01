@@ -31,6 +31,7 @@
 ### Phase 4
 
 - Expanded the registered collection to 40 original effects in six categories, using the existing browser animation drivers and dependencies.
+- Reworked the motion language across all 40 effects with staged reveals, purposeful depth and settling, distinct distortion and transformation beats, and punctuation-aware Typewriter timing.
 - Added the internal animation review gallery with search, category filters, shared text, playback, settings, copyable effect source, and owner review status.
 - Improved shaping for split text, bounded measurement and mirror creation on long inputs, and deferred playback while gallery previews are outside the viewport.
 - Added full-collection browser checks and static-export coverage.

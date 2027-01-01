@@ -15,15 +15,15 @@ export const elasticReveal = {
   previewText: "Good things bounce back.",
   source: { entry: "src/lib/animation/effects/elastic-reveal.ts", dependencies: ["motion"] },
   animate(groups, config) {
-    const bounce = spring({ keyframes: [0, 1], duration: config.duration, bounce: 0.22 })
+    const bounce = spring({ keyframes: [0, 1], duration: config.duration, bounce: 0.16 })
     const shift = 14 * config.intensity * (config.direction === "reverse" ? -1 : 1)
     const frames = Array.from({ length: 31 }, (_, index) => {
       const offset = index / 30
       const progress = index === 30 ? 1 : bounce.next(offset * config.duration).value
       return {
         offset,
-        opacity: Math.min(offset * 4, 1),
-        transform: `translateY(${(1 - progress) * shift}px) scale(${1 - (1 - progress) * 0.04 * config.intensity})`,
+        opacity: 1 - Math.pow(1 - offset, 3),
+        transform: `translateY(${(1 - progress) * shift}px) translateX(${(1 - progress) * shift * 0.08}px) scale(${1 - (1 - progress) * 0.035 * config.intensity})`,
         easing: "linear",
       }
     })

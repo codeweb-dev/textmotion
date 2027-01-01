@@ -47,7 +47,7 @@ Every effect supports duration, delay, speed, direction, repeat, loop, and trigg
 | Character Scramble | Graphemes      | Discrete Web Animations API keyframes with deterministic symbols | Stagger, intensity                  |
 | Elastic Reveal     | Whole text     | Motion spring sampled into Web Animations API keyframes          | Intensity                           |
 
-The Web Animations API sequences repeat after the staggered group completes. Wave uses independent, phase-shifted CSS cycles. Motion supplies the spring samples at setup, so Elastic Reveal has no JavaScript work per frame. [Motion spring documentation](https://motion.dev/docs/spring)
+The Web Animations API sequences repeat after the staggered group completes. Typewriter can supply per-grapheme start offsets so punctuation gets a deliberate pause while replay, direction, and cycle timing stay under the shared driver. Wave uses independent, phase-shifted CSS cycles. Motion supplies the spring samples at setup, so Elastic Reveal has no JavaScript work per frame. [Motion spring documentation](https://motion.dev/docs/spring)
 
 The engine’s current splitting budgets and shaping limits are documented with the [collection](animation-collection.md#limits-and-checks).
 

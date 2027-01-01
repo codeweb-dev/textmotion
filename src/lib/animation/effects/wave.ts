@@ -10,7 +10,7 @@ export const wave = {
   category: "Motion",
   unit: "word",
   kinds: ["continuous"],
-  defaults: { ...defaults, duration: 1100, stagger: 100, easing: "ease-in-out", loop: true },
+  defaults: { ...defaults, duration: 1320, stagger: 92, easing: "ease-in-out", loop: true },
   properties: [
     "duration",
     "delay",
@@ -34,7 +34,8 @@ export const wave = {
       for (const { element } of layers) {
         const offset = staggerOffset(index, groups.length, config)
         element.classList.add("tm-wave")
-        element.style.setProperty("--tm-wave-offset", `${-8 * config.intensity}px`)
+        element.style.setProperty("--tm-wave-offset", `${-7 * config.intensity}px`)
+        element.style.setProperty("--tm-wave-scale", String(1 + 0.035 * config.intensity))
         element.style.setProperty("--tm-wave-duration", `${config.duration}ms`)
         element.style.setProperty("--tm-wave-delay", `${config.delay + offset}ms`)
         element.style.setProperty("--tm-wave-easing", resolveEasing(config))
