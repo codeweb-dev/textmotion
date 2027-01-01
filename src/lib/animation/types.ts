@@ -1,7 +1,7 @@
 import type { AnimationConfig, AnimationProperty } from "./config"
-import type { SplitUnit } from "./segments"
+import type { TextUnit } from "./public-types"
 
-export type TextUnit = SplitUnit | "line" | "text"
+export type { TextUnit } from "./public-types"
 export type AnimationCategory =
   "Reveal" | "Typing" | "Motion" | "Distortion" | "Transformation" | "Visual effects"
 export type AnimationKind = "entrance" | "exit" | "continuous" | "interactive"

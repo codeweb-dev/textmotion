@@ -1,4 +1,4 @@
-import { easings, type AnimationConfig } from "./config"
+import { resolveEasing, type AnimationConfig } from "./config"
 import type { TextLayer } from "./types"
 
 export function staggerOffset(index: number, count: number, config: AnimationConfig) {
@@ -17,7 +17,7 @@ export function animateSequence(
       const keyframes = frames(layer, index)
       if (!keyframes.length) return []
       const timed = keyframes.map((frame, number) => ({
-        easing: easings[config.easing],
+        easing: resolveEasing(config),
         ...frame,
         offset:
           (start + (frame.offset ?? number / (keyframes.length - 1)) * config.duration) / cycle,

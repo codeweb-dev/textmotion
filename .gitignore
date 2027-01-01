@@ -1,4 +1,4 @@
-/node_modules/
+node_modules/
 /.next/
 /out/
 /.pnpm-store/
@@ -7,3 +7,6 @@
 .env*
 !.env.example
 .DS_Store
+
+/packages/*/dist/
+/public/integrations/

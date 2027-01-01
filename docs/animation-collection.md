@@ -49,7 +49,11 @@ The unit is what receives independent motion. A grapheme effect can keep ligatur
 | Visual effects | Ink Bleed           | Text     | Soft ink edges pool and then dry to a crisp impression           |
 | Visual effects | Color Sweep         | Text     | A clean edge replaces graphite with ink                          |
 
-## Reuse inside the project
+## Reuse
+
+Use an effect’s Integration section or the playground for the standalone React and browser modules, styles, types, and package previews. [Distribution guide](distribution.md)
+
+### Inside the project
 
 Each stable ID resolves to a React component and metadata in [the registry](../src/lib/animation/registry.ts). The defaults and property list live with the [effect source](../src/lib/animation/effects/). Every component accepts `text`, optional `config`, `locale`, and a `PlaybackControls` ref. Use a stable configuration object when overriding defaults. Call `replay()` to restart with the latest text and settings. Playback also supports pause, resume, reset, an on-view trigger, and explicit activation.
 

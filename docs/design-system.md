@@ -33,6 +33,10 @@ The public site and design system review start with sound off. Enabling the Inte
 
 The Phase 4 review combines the shared container, search field, toggle, button, preview, and code block with native disclosures. Category and quality labels appear as text, playback status sits beside the action, and each card exposes only its registered controls. Preview text uses the display scale and gallery controls retain the approved Geist body typography. The grid uses one column on small screens, two from 768px, and three from 1280px.
 
+## Interactive playground
+
+Phase 6 adds `/playground/` using the 1200px container, monochrome light-only chrome, Geist 16px body text, and Geist Mono tabular numeric readouts. A compact single-row toolbar pairs a searchable animation picker popover and previous/next controls with curated preset toggles. Below it, the preview canvas (customizable font size, weight, alignment, hex colors with contrast readout, dimensions, and fullscreen dialog) leads the left column alongside a tabbed `Animation | Canvas` settings panel, followed by a full-width code panel (`React / TypeScript`, `Component source`, `Configuration`) with clipboard actions for code, JSON configuration, and AI-agent handoff. Custom background colors apply only to the preview stage inside the canvas border, never to the website theme.
+
 ## Pipiu design system audit
 
 Phase 1 audit of the local Pipiu checkout at `/Users/user/pipiu`, revision `56418f4`. Pipiu is the primary reference for Text Motion's proportions and interaction conventions. Phase 2 applies the audited patterns to the Text Motion tokens and primitives.

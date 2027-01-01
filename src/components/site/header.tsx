@@ -37,6 +37,8 @@ export function PublicSite({
         "flex min-h-dvh flex-col",
         (path === "/animations/" || path === "/animations") &&
           "[&_[data-site-container]]:max-w-240",
+        (path === "/playground/" || path === "/playground") &&
+          "[&_[data-site-container]]:max-w-[1200px] [&_[data-site-container]]:lg:px-8",
       )}
       onClickCapture={(event) => {
         if (!event.isTrusted || !(event.target instanceof Element)) return

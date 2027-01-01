@@ -79,7 +79,6 @@ export function Preview({
         <Link
           href={animationPath(id)}
           prefetch={false}
-          aria-labelledby={`${id}-name`}
           className="group block overflow-hidden rounded-panel focus-visible:-outline-offset-2"
         >
           {stage}

@@ -101,9 +101,27 @@ node tests/browser/public-site.mjs
 
 `TEXTMOTION_PLAYWRIGHT` and `TEXTMOTION_CHROMIUM` select existing installations. Use `TEXTMOTION_BROWSERS=chromium,webkit` for both browsers, `TEXTMOTION_SCREENSHOTS` for the six Chromium captures, and `TEXTMOTION_AXE` to point to an axe-core script for the Chromium accessibility audit.
 
-## Later phase boundaries
+## Phase 6 interactive playground
 
-- **Playground.** Keep interactive controls and clipboard state in client islands. Store editable preview state in memory unless a product requirement calls for persistence. The animation library remains usable without audio or third-party services.
-- **Distribution and docs.** Make preview imports and downloadable source share the same effect implementation. Verify each distributed example in a consumer project, document only dependencies it actually uses, and derive installation snippets and Markdown from shared inputs. Verify provider links and keep a copyable fallback for AI handoff. Use `public/agents.md` for integration guidance once the public API exists. Root `AGENTS.md` is for contributors.
+The public `/playground/` route renders a Server Component shell around `PlaygroundWorkspace` in the shared 1200px container. The route and its integration assets support Next.js static export (`output: "export"`).
 
-Phase 2 adds Lucide for interface icons and local Pipiu cue exports for optional interaction feedback. Package naming, licensing, publishing, and deployment belong to the later integration and launch phases.
+- **Engine enhancements.** `src/lib/animation/config.ts` expands easing presets to `linear`, `ease-in`, `ease-out`, `ease-in-out`, `smooth`, `spring`, `elastic`, and `custom` cubic Bézier (`normalizeBezier`, `formatCubicBezier`, `resolveEasing`). `spring` and `elastic` emit CSS `linear(...)` curves with `cubic-bezier(...)` fallbacks when `CSS.supports("animation-timing-function", "linear(0, 1)")` is unavailable. `src/lib/animation/native.ts` and `src/lib/animation/effects/wave.ts` both consume `resolveEasing`. `src/lib/animation/units.ts` defines compatible segmentation units per effect ID, honored by `playback.ts`. `src/lib/animation/player.tsx` stabilizes `onStatus` via ref and tracks playback dependencies with a primitive config signature so unrelated canvas or UI re-renders never restart active animations.
+- **Registry-driven controls and presets.** `getEffectiveProperties()` in `src/lib/playground.ts` exposes only controls that affect the active animation and segmentation unit (hiding `stagger` for whole-text runs, hiding `easing` for drivers with fixed/sampled timing, and showing `unit` only when more than one segmentation unit is compatible). `src/lib/animation/presets.ts` holds curated presets for all 40 effects, validated by unit tests.
+- **Hydration, persistence, and sharing.** `PlaygroundWorkspace` uses `useSyncExternalStore` on `popstate` so SSR and initial hydration always render deterministic default markup before restoring state on the client. Validated query-string parameters (`?animation=...`) take precedence over `localStorage` (`textmotion.playground.v1`); unknown IDs, out-of-range numbers, invalid colors, and unsupported properties are stripped or clamped with a non-blocking status notice. Shared URLs contain only explicit animation and canvas parameters—no sound state or private data.
+- **Live code generation and detail integration.** `generateReactExample`, `generateConfigJson`, and `generateAgentPrompt` derive output from the registry, active configuration, canvas styling, and generated standalone files. Detail pages (`/animations/[slug]/`) link into `/playground/?...` via `buildPlaygroundUrl` inside `PreviewStudio`, carrying the current text and non-default supported settings.
+
+### Playground validation
+
+Run `pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm test`, then run the browser suite against `out/`:
+
+```sh
+node tests/browser/playground.mjs
+```
+
+`TEXTMOTION_PLAYWRIGHT`, `TEXTMOTION_CHROMIUM`, `TEXTMOTION_BROWSERS`, `TEXTMOTION_SCREENSHOTS`, and `TEXTMOTION_AXE` match the public-site suite configuration.
+
+## Phase 7 developer integration
+
+The pnpm workspace keeps the website private at the root. Core owns the browser mounting API, configuration and Unicode helpers, and the effect entry points. React wraps Core’s per-effect mounting API with the same server-safe component factory used by the site. The build generates standalone modules, public declarations, and CSS from the registered effects and shared types. In the browser, the integration panel requests just the selected effect’s local source files. [Distribution architecture and validation](distribution.md)
+
+The detail and playground integration panels expose copyable usage, configuration, components, Markdown handoffs, and local archive instructions. The Phase 8 documentation site, public agent guidance, and provider-specific handoffs remain gated on owner approval.

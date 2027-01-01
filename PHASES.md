@@ -1,6 +1,6 @@
 # Development phases
 
-**Current gate** The owner approved Phase 4 and authorized Phase 5 on 2026-12-22. Phase 5 is ready for owner review. Explicit approval is required to begin Phase 6.
+**Current gate** The owner authorized Phase 7 on 2026-12-22, conditional on resolving and retesting the Phase 6 homepage labels. That condition passed and Phase 6 is approved. Phase 7 is ready for owner review. Explicit approval is required to begin Phase 8.
 
 | Phase                            | Scope                                                                                                | Status           |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------- |
@@ -8,10 +8,10 @@
 | 2. Brand and Design System       | Create the original wordmark and favicon, tokens, typography, layout primitives, and reusable UI.    | Approved         |
 | 3. Animation Engine              | Define registration, configuration, playback, sequencing, and reduced-motion behavior.               | Approved         |
 | 4. Animation Collection          | Build and validate at least 40 original effects across the six categories.                           | Approved         |
-| 5. Website and Animation Library | Build the homepage, gallery, search, category navigation, and effect pages.                          | Ready for review |
-| 6. Interactive Playground        | Add editable text, timing and easing controls, replay, reset, and generated code.                    | Pending          |
-| 7. Developer Integration         | Establish standalone component distribution, installation flows, and package architecture.           | Pending          |
-| 8. Documentation                 | Ship examples, Markdown exports, AI handoff, and public `agents.md` guidance.                        | Pending          |
+| 5. Website and Animation Library | Build the homepage, gallery, search, category navigation, and effect pages.                          | Approved         |
+| 6. Interactive Playground        | Add editable text, timing and easing controls, replay, reset, and generated code.                    | Approved         |
+| 7. Developer Integration         | Establish standalone component distribution, installation flows, and package architecture.           | Ready for review |
+| 8. Documentation                 | Ship the documentation site, extended examples, and public `agents.md` guidance.                     | Pending          |
 | 9. Quality Assurance             | Check accessibility, responsiveness, browser support, performance, hydration, and production builds. | Pending          |
 | 10. Launch Preparation           | Prepare SEO, sitemap, robots.txt, social assets, GitHub, licensing, deployment, and publishing.      | Pending          |
 
@@ -79,3 +79,47 @@ Open `/` for the homepage, `/animations/` for the full library, or `/animations/
 - `src/components/site/{header,home-previews,preview,sound}.tsx`, `src/lib/site.ts`, and `src/app/design-system/specimens.tsx`
 - `tests/static-export.test.mjs`, `tests/browser/public-site.mjs`, and the six captures in `docs/review/website/`
 - `PHASES.md`, `CHANGELOG.md`, `README.md`, and `docs/{architecture,design-system}.md`
+
+## Phase 6 review
+
+Open `/playground/` to explore, customize, share, and export any of the 40 registered animations, or click **Open in Playground** on any `/animations/[slug]/` detail page to carry its text and supported settings into the workspace. [Playground architecture](docs/architecture.md#phase-6-interactive-playground)
+
+| State              | Capture                                                                   |
+| ------------------ | ------------------------------------------------------------------------- |
+| Desktop at 1440px  | [Desktop](docs/review/playground/playground-main-desktop.png)             |
+| Dark canvas & JSON | [Canvas and config](docs/review/playground/playground-canvas-desktop.png) |
+| Mobile at 390px    | [Mobile](docs/review/playground/playground-main-mobile.png)               |
+
+- pnpm 12.29.0 passed formatting, lint (`--max-warnings 0`), strict type checking, the webpack production build (49 static routes), and 14 Node tests covering easing normalization, all 40 curated preset sets, URL round-trip/validation, color sanitization, contrast ratio, code/config/AI-prompt generation, and static-export integrity.
+- Chrome 159 and Playwright WebKit 27.2 passed `tests/browser/playground.mjs` across all 40 animations: picker search/category filtering, dynamic registry-driven controls, easing presets and custom cubic Bézier editing, segmentation switching (and hiding stagger on whole text), canvas customization without interrupting active playback, play/pause/resume/replay/reset, fullscreen dialog and Escape restoration, clipboard copy (configuration JSON and AI-agent prompt), presets, `localStorage` persistence, invalid-URL warnings and fallback, detail-page handoff, mobile responsiveness (390px and 320px), and reduced motion. Chromium passed `axe-core` WCAG 2.2 AA with zero violations at 1440px (Animation and Canvas tabs) and 390px.
+- Regressions passed on Chrome 159 and Playwright WebKit 27.2 for `tests/browser/public-site.mjs`, `tests/browser/collection.mjs`, and Chrome 159 for `tests/browser/engine.mjs`.
+- Phase 6 approval check passed on 2026-12-22. Removed the title-only name override on shared preview links so their names include the visible text. All four featured links passed direct accessible-name assertions. Chromium and axe-core 4.11.1 reported zero WCAG A/AA violations on the homepage, library, and detail page at 1440px and 390px. The audit uses reduced motion to measure stable text contrast, and the same suite exercises replay with motion enabled. Physical-device audio, screen readers, Firefox, and Safari WebDriver remain open. Monochrome gray-channel effects (`gradient-flow`, `shimmer`, `spotlight`, `color-sweep`, `chromatic-glitch`, `comic-glitch`) retain their neutral gray tones when custom canvas colors are applied.
+
+### Files changed in Phase 6
+
+- Engine: `src/lib/animation/{config,native,playback,player.tsx,presets,units}.ts`, `src/lib/animation/effects/wave.ts`
+- Playground & shared helpers: `src/lib/playground.ts`, `src/components/playground/{animation-picker,bezier-editor,playground-workspace}.tsx`, `src/app/(public)/playground/page.tsx`
+- Shared UI & integration: `src/components/site/preview.tsx`, `src/components/animation-settings.tsx`, `src/components/ui/copy-button.tsx`, `src/components/site/header.tsx`, `src/app/(public)/layout.tsx`, `src/app/(public)/animations/[slug]/preview-studio.tsx`
+- Tests & captures: `tests/{engine.test,playground.test,static-export.test}.mjs`, `tests/browser/{playground,public-site}.mjs`, and `docs/review/playground/*.png`
+- Documentation: `PHASES.md`, `CHANGELOG.md`, `AGENTS.md`, `README.md`, and `docs/{architecture,design-system}.md`
+
+## Phase 7 review
+
+Integration is available on all 40 detail pages and in the playground. The copied React and plain JavaScript modules run independently of the website. Both packages use the same registered effects and browser playback engine. The per-effect imports support targeted bundling, and the root APIs support runtime effect selection. The [distribution guide](docs/distribution.md) records the Pipiu review, public APIs, local install commands, and package boundaries.
+
+| Local archive at version 0.1.0 | Files | Compressed bytes | Contents                                                                                        |
+| ------------------------------ | ----: | ---------------: | ----------------------------------------------------------------------------------------------- |
+| `textmotion-core-0.1.0.tgz`    |   131 |           48,624 | ESM root and 40 effect entries, CommonJS root, declarations, CSS, manifest, README, MIT license |
+| `textmotion-react-0.1.0.tgz`   |   128 |            9,886 | Client-marked ESM root and 40 effect entries, declarations, CSS, manifest, README, MIT license  |
+
+- pnpm 12.29.0 passed frozen offline installation, formatting, lint, strict type checks, package builds and packing, the 49-route website production build, and all 14 Node tests, including the static-export smoke test.
+- Isolated Vite 8.4.2 and Next.js 16.5.1 App Router projects installed the archives. Both passed strict TypeScript checks, production builds, SSR, and Chromium hydration with the package and a copied React component. Next.js rendered on demand through its production server. TypeScript completion checks verified effect-specific options. Node exercised the CommonJS core root and server-rendered all 40 copied and packaged React effects. Chromium played all 40 standalone browser modules with their copied CSS. An esbuild consumer confirmed single-effect imports omit the root registry.
+- Chromium and Playwright WebKit passed public-page, collection, and playground regressions. The Chromium engine suite also passed. Axe-core passed the public pages and playground, and Chromium verified clipboard actions and the Markdown handoff.
+- Both requested npm names returned 404. Scope ownership remains to be confirmed before release. The packages are private previews under MIT, and local installs were exercised with pnpm. npm, Yarn, and Bun archive commands are documented. Vite reports client-directive bundling notices and its client and SSR builds pass. React 19 is the tested peer version.
+
+### Files changed in Phase 7
+
+- Workspace and distribution build in `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `scripts/build-distribution.mjs`, and each package’s manifest, README, and license under `packages/`. Generated output is ignored through `.gitignore`, `.prettierignore`, `eslint.config.mjs`, and `tsconfig.json`.
+- Engine and integration sources in `src/lib/animation/{config,mount,options,playback,public-types,types}.ts`, `src/lib/animation/{player,react-api}.tsx`, `src/lib/{integration,playground}.ts`, `src/components/{integration,playground/playground-workspace,ui/copy-button}.tsx`, and the public animation detail and playground routes.
+- Verification in `tests/integration/`, `tests/browser/{public-site,playground}.mjs`, and `tests/{playground.test,static-export.test}.mjs`.
+- Documentation in `PHASES.md`, `CHANGELOG.md`, `README.md`, `AGENTS.md`, and `docs/{architecture,animation-collection,distribution}.md`.

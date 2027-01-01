@@ -1,0 +1,56 @@
+{
+  "name": "@textmotion/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Framework-independent text animations and playback utilities for the web.",
+  "license": "MIT",
+  "author": {
+    "name": "Made by Allen",
+    "url": "https://www.madebyallen.fun/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codeweb-dev/textmotion.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/codeweb-dev/textmotion#readme",
+  "bugs": "https://github.com/codeweb-dev/textmotion/issues",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./effects/*": {
+      "import": {
+        "types": "./dist/effects/*.d.ts",
+        "default": "./dist/esm/effects/*.js"
+      }
+    },
+    "./styles.css": {
+      "types": "./dist/styles.d.css.ts",
+      "default": "./dist/styles.css"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-distribution.mjs core"
+  }
+}

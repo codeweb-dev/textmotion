@@ -4,3 +4,5 @@ out/
 .pnpm-store/
 next-env.d.ts
 pnpm-lock.yaml
+packages/*/dist/
+public/integrations/

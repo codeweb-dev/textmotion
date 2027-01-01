@@ -9,6 +9,7 @@ import { creatorUrl, repositoryUrl } from "@/lib/site"
 const links = [
   { href: "/", label: "Home" },
   { href: "/animations/", label: "Animations" },
+  { href: "/playground/", label: "Playground" },
   ...(repositoryUrl ? [{ href: repositoryUrl, label: "GitHub" }] : []),
 ]
 
@@ -40,7 +41,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
             <div>
               <h2>Text Motion</h2>
               <ul className="mt-1">
-                {links.slice(0, 2).map(({ href, label }) => (
+                {links.slice(0, 3).map(({ href, label }) => (
                   <li key={href}>
                     <Link href={href} className={footerLink}>
                       {label}

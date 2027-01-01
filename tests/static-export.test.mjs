@@ -10,10 +10,8 @@ test("the static export contains the Text Motion entry page", async () => {
   assert.match(html, /<title>Text Motion<\/title>/)
   assert.match(html, /<h1[^>]*>Words in motion\.<\/h1>/)
   assert.match(html, /href="\/animations\/"[^>]*>Explore animations/)
-  assert.doesNotMatch(
-    html,
-    /href="\/(?:playground|docs|animation-review|engine-review|design-system)\//,
-  )
+  assert.match(html, /href="\/playground\/"[^>]*>Playground/)
+  assert.doesNotMatch(html, /href="\/(?:docs|animation-review|engine-review|design-system)\//)
 })
 
 test("the public library exports a readable preview and source page for each effect", async () => {
@@ -30,11 +28,26 @@ test("the public library exports a readable preview and source page for each eff
     const page = await read(`animations/${slug}/index.html`)
     assert.match(page, new RegExp(`<title>[^<]+ · Text Motion</title>`), slug)
     assert.match(page, /<div class="tm-source">[^<]+<\/div>/, slug)
-    assert.match(page, /<h2[^>]*>Example usage<\/h2>/, slug)
-    assert.match(page, /<h2[^>]*>Component source<\/h2>/, slug)
-    assert.match(page, new RegExp(`<summary[^>]*>${slug}\\.ts</summary>`), slug)
+    assert.match(page, /<h2[^>]*>Integration<\/h2>/, slug)
+    assert.match(page, /View as Markdown/, slug)
+    const source = JSON.parse(await read(`integrations/${slug}/react.json`))
+    assert.match(source.component, /^"use client";/, slug)
+    assert.doesNotMatch(source.component, /from ["'](?:@textmotion|@\/|next|motion)/, slug)
+    assert.match(source.css, /\.tm-source/, slug)
+    assert.match(source.types, /export declare function TextMotion/, slug)
     assert.match(page, /<h2[^>]*>Related animations<\/h2>/, slug)
+    assert.match(page, new RegExp(`href="/playground/\\?animation=${slug}"`), slug)
+    assert.match(page, /Open in Playground/, slug)
   }
+})
+
+test("the playground statically exports with readable preview text and no JS dependency", async () => {
+  const html = await readFile(new URL("../out/playground/index.html", import.meta.url), "utf8")
+  assert.match(html, /<title>Playground · Text Motion<\/title>/)
+  assert.match(html, /<h1>Playground<\/h1>/)
+  assert.match(html, /class="tm-source"/)
+  assert.match(html, /class="tm-overlay" aria-hidden="true"/)
+  assert.match(html, /<h2[^>]*>Generated code<\/h2>/)
 })
 
 test("the static export contains the review route and its local assets", async () => {

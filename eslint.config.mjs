@@ -5,7 +5,14 @@ import { defineConfig, globalIgnores } from "eslint/config"
 import ts from "typescript-eslint"
 
 export default defineConfig(
-  globalIgnores([".next/**", "out/**", ".pnpm-store/**", "next-env.d.ts"]),
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    ".pnpm-store/**",
+    "next-env.d.ts",
+    "packages/*/dist/**",
+    "public/integrations/**",
+  ]),
   js.configs.recommended,
   { files: ["**/*.{ts,tsx}"], extends: [ts.configs.recommended] },
   { files: ["src/**/*.{ts,tsx}"], extends: [hooks.configs.flat.recommended] },

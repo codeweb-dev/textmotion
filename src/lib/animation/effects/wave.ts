@@ -1,4 +1,4 @@
-import { defaults, easings } from "../config"
+import { defaults, resolveEasing } from "../config"
 import { staggerOffset } from "../native"
 import type { AnimationEffect } from "../types"
 import "./wave.css"
@@ -37,7 +37,7 @@ export const wave = {
         element.style.setProperty("--tm-wave-offset", `${-8 * config.intensity}px`)
         element.style.setProperty("--tm-wave-duration", `${config.duration}ms`)
         element.style.setProperty("--tm-wave-delay", `${config.delay + offset}ms`)
-        element.style.setProperty("--tm-wave-easing", easings[config.easing])
+        element.style.setProperty("--tm-wave-easing", resolveEasing(config))
         element.style.setProperty(
           "--tm-wave-iterations",
           config.loop ? "infinite" : String(config.repeat + 1),

@@ -1,18 +1,10 @@
 import type { AnimationConfig } from "./config"
 import { createLayers } from "./layers"
+import type { PlaybackControls, PlaybackStatus } from "./public-types"
 import type { AnimationEffect } from "./types"
+import { resolveUnit } from "./units"
 
-export type PlaybackStatus =
-  "ready" | "playing" | "paused" | "suspended" | "finished" | "reduced" | "static"
-
-export type PlaybackControls = {
-  play: () => void
-  pause: () => void
-  resume: () => void
-  replay: () => void
-  reset: () => void
-  activate: () => void
-}
+export type { PlaybackControls, PlaybackStatus } from "./public-types"
 
 export function createPlayback(
   source: HTMLElement,
@@ -77,7 +69,12 @@ export function createPlayback(
 
     let run: Animation[]
     try {
-      const groups = createLayers(source, overlay, effect.unit, locale)
+      const groups = createLayers(
+        source,
+        overlay,
+        resolveUnit(effect.id, effect.unit, config.unit),
+        locale,
+      )
       run = groups.length ? effect.animate(groups, config) : []
     } catch {
       overlay.getAnimations?.({ subtree: true }).forEach((animation) => animation.cancel())

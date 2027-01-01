@@ -1,6 +1,12 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { defaults, normalizeConfig } from "../src/lib/animation/config.ts"
+import {
+  defaults,
+  easings,
+  normalizeBezier,
+  normalizeConfig,
+  resolveEasing,
+} from "../src/lib/animation/config.ts"
 import { segmentText } from "../src/lib/animation/segments.ts"
 
 test("grapheme offsets preserve emoji, combining marks, Indic text and line endings", () => {
@@ -33,4 +39,26 @@ test("numeric playback configuration stays finite and bounded", () => {
     intensity: 20,
   })
   assert.deepEqual(config, { ...defaults, duration: 100, delay: 0, repeat: 3, intensity: 2 })
+})
+
+test("easing presets and custom cubic Bézier curves normalize and resolve safely", () => {
+  assert.deepEqual(Object.keys(easings), [
+    "linear",
+    "ease-in",
+    "ease-out",
+    "ease-in-out",
+    "smooth",
+    "spring",
+    "elastic",
+    "custom",
+  ])
+  assert.deepEqual(normalizeBezier([-1, 5, 2, -4]), [0, 3, 1, -2])
+  assert.deepEqual(normalizeBezier([NaN, 1, 0.5, 1]), [0.22, 1, 0.5, 1])
+  assert.equal(
+    resolveEasing({ easing: "custom", customBezier: [0.16, 1, 0.3, 1] }),
+    "cubic-bezier(0.16, 1, 0.3, 1)",
+  )
+  assert.equal(resolveEasing({ easing: "spring" }), "cubic-bezier(0.34, 1.56, 0.64, 1)")
+  assert.equal(resolveEasing({ easing: "elastic" }), "cubic-bezier(0.175, 1.4, 0.32, 1)")
+  assert.equal(resolveEasing({ easing: "smooth" }), easings.smooth)
 })

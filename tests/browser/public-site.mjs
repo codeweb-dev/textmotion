@@ -15,6 +15,8 @@ const types = {
   ".html": "text/html",
   ".css": "text/css",
   ".js": "text/javascript",
+  ".json": "application/json",
+  ".mjs": "text/javascript",
   ".woff2": "font/woff2",
   ".svg": "image/svg+xml",
   ".txt": "text/plain",
@@ -83,6 +85,8 @@ async function run(engine) {
       })
     }
     if (audit && engine === "chromium") {
+      await page.emulateMedia({ reducedMotion: "reduce" })
+      await page.locator(".tm-source[data-animated]").first().waitFor({ state: "detached" })
       await page.addScriptTag({ path: audit })
       const result = await page.evaluate(async () => {
         const { violations } = await window.axe.run({
@@ -96,6 +100,7 @@ async function run(engine) {
           targets: nodes.map(({ target }) => target),
         }))
       })
+      await page.emulateMedia({ reducedMotion: "no-preference" })
       assert.deepEqual(result, [], `${name} at ${width}px`)
     }
   }
@@ -148,6 +153,14 @@ async function run(engine) {
     await hero.getByRole("button", { name: "Soft Reveal" }).click()
     await hero.locator('[data-playback="finished"]').waitFor()
     await desktop.locator("h1").click()
+    const featured = desktop.getByRole("article").getByRole("link")
+    assert.equal(await featured.count(), 4)
+    for (const link of await featured.all()) {
+      const title = await link.locator("h3").textContent()
+      const preview = await link.locator(".tm-source").textContent()
+      assert.ok(await link.and(desktop.getByRole("link", { name: title })).count())
+      assert.ok(await link.and(desktop.getByRole("link", { name: preview })).count())
+    }
     await inspect(desktop, "home", 1440, true)
     assert.equal(
       await desktop
@@ -207,7 +220,7 @@ async function run(engine) {
     }
 
     const first = desktop.getByRole("article", { name: "Soft Reveal", exact: true })
-    await first.getByRole("link", { name: "Soft Reveal", exact: true }).press("Enter")
+    await first.getByRole("link", { name: "Soft Reveal" }).press("Enter")
     await desktop.waitForURL("**/animations/soft-reveal/")
     await desktop.getByRole("heading", { name: "Soft Reveal", exact: true, level: 1 }).waitFor()
     await desktop.waitForFunction(() => document.activeElement.id === "main-content")
@@ -230,16 +243,17 @@ async function run(engine) {
 
     await go(desktop, "/animations/wave/")
     const detail = desktop.getByRole("region", { name: "Animation preview" })
-    const copy = desktop.getByRole("region", { name: "Example usage" })
+    const copy = desktop.getByRole("region", { name: "Integration" })
     if (engine === "chromium") {
-      await copy.getByRole("button", { name: "Copy", exact: true }).click()
-      await copy.getByRole("button", { name: "Copied", exact: true }).waitFor()
+      await copy.getByRole("button", { name: "Copy usage", exact: true }).click()
+      await copy.getByRole("button", { name: "Copied usage", exact: true }).waitFor()
       assert.match(
         await desktop.evaluate(() => window.navigator.clipboard.readText()),
-        /id === "wave"/,
+        /from "\.\/wave\.mjs"/,
       )
     }
-    const source = desktop.getByRole("region", { name: "Component source" })
+    const source = copy.getByRole("tabpanel", { name: "Component source" })
+    await copy.getByRole("tab", { name: "Component source" }).click()
     const stylesheet = source.locator("summary").filter({ hasText: "wave.css" })
     await stylesheet.click()
     assert.match(await source.locator("details[open] pre").textContent(), /@keyframes/)
@@ -264,6 +278,7 @@ async function run(engine) {
     const duration = detail.getByRole("slider", { name: "Duration" })
     await duration.press("End")
     assert.equal(await duration.getAttribute("aria-valuetext"), "3000 ms")
+    await detail.locator(".tm-source").scrollIntoViewIfNeeded()
     await detail.getByRole("button", { name: "Replay", exact: true }).click()
     await playing(detail)
     await desktop.getByRole("contentinfo").scrollIntoViewIfNeeded()

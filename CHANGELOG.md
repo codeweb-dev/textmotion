@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+### Phase 7
+
+- Prepared the private `@textmotion/core` and `@textmotion/react` preview packages with typed exports, per-effect entries, shared CSS, and MIT license files.
+- Added standalone React and browser JavaScript distributions for all 40 effects from the same sources as the website.
+- Added live integration snippets, local package instructions, clipboard actions, and Markdown handoffs to the detail pages and playground.
+- Added isolated Vite and Next.js App Router consumers that build and hydrate from packed artifacts and copied files.
+
+### Phase 6
+
+- Added the `/playground/` interactive workspace with a searchable 40-effect picker, curated presets, large preview canvas, dynamic settings panel, and live generated code panel.
+- Added eight easing presets (`linear`, `ease-in`, `ease-out`, `ease-in-out`, `smooth`, `spring`, `elastic`, and interactive custom cubic Bézier) with `linear(...)` fallback support and per-effect driver compatibility.
+- Added optional segmentation unit overrides (`character`, `word`, `line`, `text`) with dynamic stagger visibility, custom canvas typography/alignment/colors/dimensions (leaving the website light-only), WCAG contrast readout, play/pause/resume/replay/reset, and a fullscreen preview dialog.
+- Stabilized `player.tsx` against unrelated re-renders using primitive config signatures and a callback ref so canvas and UI edits never restart active playback.
+- Added React/TypeScript, Component source, and Configuration tabs with copy code, copy configuration, and copy for AI agents actions, strictly referencing existing repository paths and real dependencies.
+- Added `localStorage` persistence, validated shareable query-parameter URLs (free of private data), reset-to-defaults, and **Open in Playground** links across all 40 animation detail pages.
+- Fixed four homepage label-in-name violations by deriving each featured link name from its visible text.
+- Added Playground unit tests, static-export assertions, Chromium/WebKit browser checks, `axe-core` audit coverage, and desktop/mobile screenshots.
+
 ### Phase 5
 
 - Added the homepage, the searchable public library, and statically generated detail pages for all 40 effects.
