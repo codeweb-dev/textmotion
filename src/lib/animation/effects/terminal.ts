@@ -1,15 +1,15 @@
-import { animateSequence } from "../native"
+import { animateSequence, staggerOffset } from "../native"
 import type { AnimationEffect } from "../types"
-import { originalLayers, sequence } from "./sequence"
+import { cursorLayers, originalLayers, sequence } from "./sequence"
 
 const effect = sequence({
   id: "terminal",
   name: "Terminal",
   category: "Typing",
-  description: "A block cursor advances one word at a time before settling at the end.",
+  description: "A block cursor advances through each character with a measured terminal cadence.",
   previewText: "> sync all systems\n> access granted",
-  unit: "word",
-  timing: { duration: 360, stagger: 142, easing: "linear" },
+  unit: "character",
+  timing: { duration: 180, stagger: 34, easing: "linear" },
   controls: [],
   frames: () => [
     { opacity: 0, transform: "translateY(0.035em)", easing: "steps(1, jump-end)" },
@@ -21,32 +21,37 @@ const effect = sequence({
 export const terminal: AnimationEffect = {
   ...effect,
   animate(groups, config) {
-    const cursors = groups.map((layers) =>
-      layers.map((layer) => {
-        const element = document.createElement("span")
-        Object.assign(element.style, {
-          position: "absolute",
-          bottom: "0.12em",
-          insetInlineEnd: "-0.18em",
-          width: "0.15em",
-          height: "0.64em",
-          background: "currentColor",
-        })
-        layer.element.append(element)
-        return { ...layer, element }
-      }),
-    )
+    const cursors = cursorLayers(groups, true)
+    const starts = groups.map((_, index) => staggerOffset(index, groups.length, config))
     return [
       ...effect.animate(originalLayers(groups), config),
-      ...animateSequence(cursors, config, () => [
-        { opacity: 0, transform: "scaleY(0.72)", easing: "steps(1, jump-end)" },
-        { opacity: 0.82, transform: "scaleY(1)", offset: 0.25, easing: "steps(1, jump-end)" },
-        {
-          opacity: 0,
-          offset: Math.max(0.26, Math.min(1, config.stagger / config.duration + 0.25)),
+      ...animateSequence(
+        cursors,
+        config,
+        (_, index) => {
+          const next = starts[index + (config.direction === "reverse" ? -1 : 1)]
+          const stop = Math.min(
+            1,
+            0.18 + Math.abs((next ?? starts[index]!) - starts[index]!) / config.duration,
+          )
+          return [
+            { opacity: 0, transform: "scaleY(0.72)", offset: 0, easing: "steps(1, jump-end)" },
+            { opacity: 0.86, transform: "scaleY(1)", offset: 0.18 },
+            ...(next === undefined
+              ? [
+                  { opacity: 0, offset: 0.42, easing: "steps(1, jump-end)" },
+                  { opacity: 0.86, offset: 0.58 },
+                  { opacity: 0, offset: 0.76 },
+                  { opacity: 0.86, offset: 1 },
+                ]
+              : [
+                  { opacity: 0.86, offset: Math.max(0.18, stop - 0.025) },
+                  { opacity: 0, offset: stop },
+                ]),
+          ]
         },
-        { opacity: 0 },
-      ]),
+        starts,
+      ),
     ]
   },
 }

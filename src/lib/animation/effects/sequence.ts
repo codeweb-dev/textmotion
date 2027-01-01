@@ -53,3 +53,23 @@ export function originalLayers(groups: TextLayer[][]) {
     })),
   )
 }
+
+export function cursorLayers(groups: TextLayer[][], block = false) {
+  return groups.map((layers) =>
+    layers.map((layer) => {
+      const element = document.createElement("span")
+      element.className = "tm-cursor"
+      Object.assign(element.style, {
+        position: "absolute",
+        top: block ? "0.08em" : "0.13em",
+        insetInlineEnd: block ? "-0.08em" : "-0.1em",
+        width: block ? "0.52em" : "0.075em",
+        height: block ? "0.78em" : "0.72em",
+        background: "currentColor",
+        opacity: "0",
+      })
+      layer.element.append(element)
+      return { ...layer, element }
+    }),
+  )
+}

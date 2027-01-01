@@ -11,12 +11,28 @@ const effect = sequence({
   unit: "line",
   timing: { duration: 880, stagger: 138, easing: "smooth" },
   frames: ({ direction, intensity }, _, __, { element }) => {
-    element.style.background = `linear-gradient(currentColor, currentColor) ${direction === "forward" ? "left" : "right"} bottom / 0% ${1 + intensity}px no-repeat`
+    const forward = direction === "forward"
+    const closed = forward ? "inset(-30% 100% -30% 0)" : "inset(-30% 0 -30% 100%)"
+    element.style.background = `linear-gradient(currentColor, currentColor) ${forward ? "left" : "right"} bottom / 0% ${1 + intensity}px no-repeat`
     return [
-      { backgroundSize: `0% ${1 + intensity}px`, opacity: 0.75 },
-      { backgroundSize: `100% ${1 + intensity}px`, opacity: 1, offset: 0.42 },
-      { backgroundSize: `100% ${1 + intensity}px`, opacity: 1, offset: 0.65 },
-      { backgroundSize: `0% ${1 + intensity}px`, opacity: 1 },
+      { clipPath: closed, backgroundSize: `0% ${1 + intensity}px`, opacity: 0.75 },
+      {
+        clipPath: "inset(-30% -5% -30% -5%)",
+        backgroundSize: `100% ${1 + intensity}px`,
+        opacity: 1,
+        offset: 0.42,
+      },
+      {
+        clipPath: "inset(-30% -5% -30% -5%)",
+        backgroundSize: `100% ${1 + intensity}px`,
+        opacity: 1,
+        offset: 0.65,
+      },
+      {
+        clipPath: "inset(-30% -5% -30% -5%)",
+        backgroundSize: `0% ${1 + intensity}px`,
+        opacity: 1,
+      },
     ]
   },
 })

@@ -1,6 +1,7 @@
 import { defaults, type AnimationConfig } from "../config"
 import { animateSequence } from "../native"
 import type { AnimationEffect, TextLayer } from "../types"
+import { cursorLayers } from "./sequence"
 
 export function typewriterStartOffsets(groups: TextLayer[][], config: AnimationConfig) {
   const offsets = Array<number>(groups.length).fill(0)
@@ -21,7 +22,7 @@ export function typewriterStartOffsets(groups: TextLayer[][], config: AnimationC
 export const typewriter = {
   id: "typewriter",
   name: "Typewriter",
-  description: "Graphemes appear one at a time, with the full line width reserved.",
+  description: "Graphemes step into place with punctuation pauses and a traveling caret.",
   category: "Typing",
   unit: "character",
   kinds: ["entrance"],
@@ -30,14 +31,46 @@ export const typewriter = {
   previewText: "A note to the future. ✍🏽\nCafe\u0301 · नमस्ते",
   source: { entry: "src/lib/animation/effects/typewriter.ts", dependencies: [] },
   animate(groups, config) {
-    return animateSequence(
-      groups,
-      config,
-      () => [
-        { opacity: 0, transform: "translateY(0.055em)", easing: "steps(1, jump-end)" },
-        { opacity: 1, transform: "translateY(0)" },
-      ],
-      typewriterStartOffsets(groups, config),
-    )
+    const starts = typewriterStartOffsets(groups, config)
+    const cursors = cursorLayers(groups)
+    return [
+      ...animateSequence(
+        groups,
+        config,
+        () => [
+          { opacity: 0, transform: "translateY(0.055em)", easing: "steps(1, jump-end)" },
+          { opacity: 1, transform: "translateY(0)", offset: 0.5 },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        starts,
+      ),
+      ...animateSequence(
+        cursors,
+        config,
+        (_, index) => {
+          const next = starts[index + (config.direction === "reverse" ? -1 : 1)]
+          const hideAt =
+            next === undefined
+              ? 1
+              : Math.min(1, 0.42 + Math.abs(next - starts[index]!) / config.duration)
+          return next === undefined
+            ? [
+                { opacity: 0, offset: 0 },
+                { opacity: 1, offset: 0.42 },
+                { opacity: 0, offset: 0.58 },
+                { opacity: 1, offset: 0.74 },
+                { opacity: 0, offset: 0.9 },
+                { opacity: 1, offset: 1 },
+              ]
+            : [
+                { opacity: 0, offset: 0 },
+                { opacity: 1, offset: 0.42 },
+                { opacity: 1, offset: Math.max(0.42, hideAt - 0.03) },
+                { opacity: 0, offset: hideAt },
+              ]
+        },
+        starts,
+      ),
+    ]
   },
 } satisfies AnimationEffect

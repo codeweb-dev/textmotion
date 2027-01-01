@@ -69,6 +69,15 @@ The owner requested a full motion pass over the existing collection. All 40 effe
 - Changed files: the 40 effect modules under `src/lib/animation/effects/` including `wave.css`; `src/lib/animation/native.ts`; `tests/playground.test.mjs`; `tests/browser/collection.mjs`; `docs/animation-collection.md`; `docs/architecture.md`; `CHANGELOG.md`; and `PHASES.md`.
 - Status: ready for owner review. Phase 8 remains gated on explicit owner approval.
 
+### Phase 4 effect-specific follow-up
+
+- Added the requested identifying behavior that was missing from Typewriter, Terminal, Decoder, Slot Text, Word Morph, and Line Reveal: traveling typing cursors, per-grapheme symbol and reel sequences, character flips, and directional clipping.
+- Chromium 160 passed the all-40 collection browser suite, including replay, Unicode, multiline text, layout preservation, reduced motion, and the new assertions for cursor, decoder, slot, morph, and line clipping behavior. The 49-route static build and all 15 Node tests passed.
+- Chromium 160 also passed the six-effect engine regression and the playground regression across all 40 effects.
+- Local `pnpm` 12.29.0 startup was blocked because its registry signature could not be verified. Formatting, lint, type checking, build, and Node tests ran with the already installed project binaries. Packed consumer integration remains unverified in this environment.
+- Changed files: `src/lib/animation/effects/{sequence,typewriter,terminal,decoder,slot-text,word-morph,line-reveal}.ts`, `tests/browser/{collection,engine}.mjs`, `docs/animation-collection.md`, `CHANGELOG.md`, and `PHASES.md`.
+- Status: ready for owner review.
+
 ## Phase 5 review
 
 Open `/` for the homepage, `/animations/` for the full library, or `/animations/blur-reveal/` for an example detail page. The public site applies the compact typography, navigation, and surfaces reviewed in the local Pipiu project and on the live site. The animation definitions supply the 40 pages, the previews, and the build-time source. [Public site architecture](docs/architecture.md#phase-5-public-website)

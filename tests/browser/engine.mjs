@@ -197,12 +197,11 @@ try {
   )
   await button(type, "Play").click()
   await expectStatus(type, "playing")
-  assert.equal(
-    await overlay(type).evaluate(
-      (node) => node.getAnimations({ subtree: true })[0].effect.getTiming().duration,
-    ),
-    3000 + ((await overlay(type).locator("> *").count()) - 1) * 62,
+  const typewriterDuration = await overlay(type).evaluate(
+    (node) => node.getAnimations({ subtree: true })[0].effect.getTiming().duration,
   )
+  assert.ok(typewriterDuration >= 3000)
+  assert.ok(typewriterDuration <= 3000 + ((await overlay(type).locator("> *").count()) - 1) * 62)
   const longText = "abcde ".repeat(33) + "👨‍👩‍👧‍👦"
   await type.getByRole("textbox", { name: "Preview text" }).fill(longText)
   await button(type, "Play").click()

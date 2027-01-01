@@ -138,6 +138,17 @@ async function run(engine) {
           signature.length > 0 &&
             signature.every(({ frames, duration, time }) => frames > 1 && time > 0 && duration > 0),
         )
+        if (name === "Line Reveal") {
+          assert.ok(
+            await overlay(item).evaluate((node) =>
+              node
+                .getAnimations({ subtree: true })
+                .some((animation) =>
+                  animation.effect.getKeyframes().some((frame) => frame.clipPath),
+                ),
+            ),
+          )
+        }
         await action(item, "Replay").click()
         await status(item, "playing")
         await overlay(item).evaluate((node) => {
@@ -224,11 +235,37 @@ async function run(engine) {
     await start(morph)
     assert.match(await overlay(morph).textContent(), /A draft\n👩🏽‍💻/)
     assert.doesNotMatch(await morph.ariaSnapshot(), /A draft/)
+    assert.ok(await overlay(morph).locator(".tm-morph-cell").count())
+    const longMorphText = "A long sentence. ".repeat(12)
+    await preview.fill(longMorphText)
+    await start(morph)
+    assert.equal(await overlay(morph).locator(".tm-morph-cell").count(), 0)
+    assert.equal(await overlay(morph).locator(".tm-morph-target").textContent(), longMorphText)
 
     const writer = card(page, "Typewriter")
     await preview.fill("office")
     await start(writer)
     assert.ok((await overlay(writer).locator(".tm-fragment").count()) < 6)
+    assert.ok(await overlay(writer).locator(".tm-cursor").count())
+    const terminal = card(page, "Terminal")
+    await preview.fill("sync 42")
+    await start(terminal)
+    assert.ok((await overlay(terminal).locator(".tm-cursor").count()) > 3)
+    const decoder = card(page, "Decoder")
+    await preview.fill("Decode 42")
+    await start(decoder)
+    assert.ok(await overlay(decoder).locator(".tm-decoy").count())
+    assert.ok(
+      await overlay(decoder).evaluate(
+        (node) =>
+          new Set([...node.querySelectorAll(".tm-decoy")].map((item) => item.textContent)).size > 1,
+      ),
+    )
+    const slot = card(page, "Slot Text")
+    await preview.fill("08:42")
+    await start(slot)
+    assert.ok(await overlay(slot).locator(".tm-slot-reel").count())
+    assert.match(await overlay(slot).locator(".tm-slot-reel").first().textContent(), /\n/)
     await preview.fill("MMMM\nMMMM")
     await start(writer)
     const rowGap = await overlay(writer).evaluate((node) => {
